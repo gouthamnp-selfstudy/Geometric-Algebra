@@ -9,7 +9,7 @@
 *.idx
 *.ilg
 *.ind
-.bcf
-.out
-.run.xml
-.DS_Store
+*.bcf
+*.out
+*.run.xml
+*.DS_Store

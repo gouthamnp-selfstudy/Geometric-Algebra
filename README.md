@@ -67,7 +67,7 @@ Geometric algebra, on the other hand, uses a single product that holds all of th
 $$ab = a \cdot b + a \wedge b$$
 
 - **$a \cdot b$** is the dot product. It is a scalar that measures how aligned the vectors are, and it is symmetric: $a \cdot b = b \cdot a$.
-- **$a \wedge b$** is the wedge product. It is an oriented area (a bivector) spanned by the two vectors, and it is antisymmetric (cross product but better): $a \wedge b = -\,b \wedge a$.
+- **$a \wedge b$** is the wedge product. It is an oriented area (a bivector) spanned by the two vectors, and it is antisymmetric (cross product but better): $a \wedge b = -b \wedge a$.
 
 Because the product is defined in any dimension, the same idea carries from the plane to three dimensions and beyond (unlike the abomination known as the cross product).
 

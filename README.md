@@ -71,7 +71,7 @@ $$ab = a \cdot b + a \wedge b$$
 
 Because the product is defined in any dimension, the same idea carries from the plane to three dimensions and beyond (unlike the abomination known as the cross product).
 
-You may be wondering about the advantage of this over standard vector algebra. That comes through the inverse, where $\vec{v}^{-1} = \frac{\vec{v}}{||\vec{v}||^2}$. You'll see why this is important in the Geometric Product.
+You may be wondering about the advantage of this over standard vector algebra. That comes through the inverse, $\vec{v}^{-1} = \frac{\vec{v}}{\|\vec{v}\|^2}$. You'll see why this is important in the Geometric Product.
 
 ## Articles
 

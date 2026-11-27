@@ -1,0 +1,60 @@
+\documentclass[12pt]{article}
+
+\usepackage{amsmath}
+\usepackage[utf8]{inputenc}
+\usepackage[backend=biber, style=numeric]{biblatex}
+\usepackage{float}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage[colorlinks=true, urlcolor=blue, citecolor=black, linkcolor=black]{hyperref}
+\usepackage{pgfplots}
+\usepackage{parskip}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{titling}
+\usepackage{url}
+\usepackage{xcolor}
+\usetikzlibrary{arrows.meta}
+
+\newtcolorbox[auto counter]{notebox}[1][] {
+    colback=yellow!10!white,
+    colframe=yellow!50!black,
+    fonttitle=\bfseries,
+    title={Note \thetcbcounter},
+    #1
+}
+
+\addbibresource{DotAndCross.bib}
+\pgfplotsset{compat=1.18}
+\newtheorem{definition}{Definition}
+
+\setlength{\droptitle}{-2em}
+\title{Dot and Cross Product}
+\author{Goutham Pedinedi}
+\date{\today}
+
+\begin{document}
+\maketitle
+\section{Introduction}
+
+Now that we've covered vectors, you're probably wondering, apart from adding them and scaling them to represent displacement and what not, what else can we do with them?
+
+Naturally, the next thing that comes to mind when dealing with mathematical objects is multiplication. Well, how do we multiply vectors, objects that represent both magnitude and direction.
+
+Magnitude is the easy part. Multiplying two vectors' magnitudes is just normal multiplication. But how do we multiply direction. If we try to multiply the angles together, we'll get some weird result that doesn't correspond to either vector and will be of no use.
+
+This is where we decide to define two multiplicative operations (these are mainlyu driven by historical inertia but are widely accepted and commonly used): the dot product and the cross product.
+
+\section{The Dot Product}
+
+Let's think about it. Regarding direction, what useful information can be extracted out of this? You may be thinking ``how much do the two vectors align,'' and you'd be exactly right. The dot product is a way to represent how aligned vectors are in just a simple scalar.
+
+\begin{notebox}
+    From here onwards, I will be using $e_1, e_2, e_3, \ldots, e_n$ instead of $i, j, k, \ldots, z$ for basis vectors.
+\end{notebox}
+
+Let us start with this: the dot product of any two vectors satisfies the following axioms \textup{\cite{DotAxioms}}
+
+\printbibliography{}
+
+\end{document}

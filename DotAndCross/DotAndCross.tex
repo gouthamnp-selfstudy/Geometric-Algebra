@@ -217,14 +217,16 @@ Let's see what we can do to get $\vec{u}_\parallel$ (the ``projection'' of $\vec
     A vector $\vec{v}$ is parallel to another $\iff \cos(\theta) = \pm 1$ (from geometry). 
 \end{definition}
 
-\begin{lemma}[A Vector is Parallel with Its Span]~\\
+\begin{lemma}[A Vector is Parallel with Its Span]
+    Let us assume $\vec{u}$ and $\vec{v}$ $\neq \vec{0}$
+    \\
     $\Rightarrow \forall c \in \mathbb{R} \setminus \{0\}, \vec{u} = c\vec{v} \implies \cos{\theta} = \frac{\vec{u} \cdot \vec{v}}{\lVert\vec{u}\rVert \lVert{\vec{v}}\rVert} = \pm 1$.
     \[
         \cos{\theta} = \frac{\vec{v} \cdot c\vec{v}}{\lVert\vec{v}\rVert \lVert{c\vec{v}}\rVert} = \frac{c(\vec{v} \cdot \vec{v})}{\lvert c \rvert(\lVert\vec{v}\rVert \lVert{\vec{v}}\rVert)} = \sgn{c}\frac{\lVert\vec{v}\rVert^2}{\lVert\vec{v}\rVert^2} = \sgn{c}
     \]
     where $\lVert c\vec{v}\rVert=\lvert c\rvert\lVert\vec{v}\rVert$ follows from homogeneity of the dot product in each slot.
 
-    $\Leftarrow \cos{\theta} = \frac{\vec{u} \cdot \vec{v}}{\lVert\vec{u}\rVert \lVert{\vec{v}}\rVert} = \pm 1 \implies \vec{u} = c\vec{v}, \forall c \in \mathbb{R} \setminus \{0\}$.
+    $\Leftarrow \cos{\theta} = \frac{\vec{u} \cdot \vec{v}}{\lVert\vec{u}\rVert \lVert{\vec{v}}\rVert} = \pm 1 \implies \vec{u} = c\vec{v}, c \in \mathbb{R} \setminus \{0\}$.
     \[
         \begin{gathered}
             \hat{u} = \frac{\vec{u}}{\lVert\vec{u}\rVert}, \hat{v} = \frac{\vec{v}}{\lVert\vec{v}\rVert} \\
@@ -235,30 +237,30 @@ Let's see what we can do to get $\vec{u}_\parallel$ (the ``projection'' of $\vec
     By positive definiteness, 
     \[
         \begin{gathered}
-            \hat{u} - \epsilon\hat{v} = 0 \\
+            \hat{u} - \epsilon\hat{v} = \vec{0} \\
             \hat{u} = \epsilon\hat{v} \\
-            \vec{u} = \lVert\vec{u}\rVert\epsilon\hat{v}
+            \vec{u} = \lVert\vec{u}\rVert\epsilon\hat{v} = \frac{\lVert\vec{u}\rVert\epsilon}{\lVert\vec{v}\rVert}\vec{v} = c\vec{v}
         \end{gathered}
     \]
-
-    Let $c = \lVert\vec{u}\rVert\epsilon$, where $\lVert\vec{u}\rVert \neq \vec{0}$.
-    \[
-        c \begin{cases} 
-            > 0 & \text{if } \epsilon = 1 \\ 
-            < 0 & \text{if } \epsilon = -1 
-        \end{cases}
-    \]
-    Therefore, the range of $c$ is $\mathbb{R}^+ \cup \mathbb{R}^-$, which is $\mathbb{R} \setminus \{0\}$
 \end{lemma}
 \hfill $\square$
 
-By the previous lemma, we can construct the projection of $\vec{u}$ onto $\vec{v}$, $proj_{\vec{v}}\vec{u}$.
+By the previous lemma, we can construct the projection of vector $\vec{u}$ onto $\vec{v}$, $proj_{\vec{v}}\vec{u}$.
 \begin{proof}
     \leavevmode
     \begin{enumerate}
-        \item $\vec{u} = \vec{u}_\parallel + \vec{u}_\perp = c\vec{v} + \vec{u}_\perp$, where $c \in \mathbb{R} \setminus \{0\}$
+        \item $\vec{u} \cdot \vec{v} = 0 \implies \vec{u} = \vec{u}_\perp$ (orthogonality)
+        \item $\vec{u} \cdot \vec{v} \neq 0 \implies \vec{u} = \vec{u}_\parallel + \vec{u}_\perp$, where $\vec{u}_\parallel \neq \vec{0}$ (standard case)
+        \item $\vec{u}_\parallel \neq \vec{0} \implies \vec{u}_\parallel = c\vec{v}$ (previous lemma)
+        \item $\vec{u} = c\vec{v} + \vec{u}_\perp$ (substitution)
+        \item $\vec{u} \cdot \vec{v} = c\vec{v} \cdot \vec{v} + \vec{u}_\perp \cdot \vec{v} = c(\vec{v} \cdot \vec{v})$ (orthogonality and homogeneity)
+        \item $\vec{u} \cdot \vec{v} = c\lVert\vec{v}\rVert^2$ (by definition)
+        \item $c = \frac{\vec{u} \cdot \vec{v}}{\lVert\vec{v}\rVert^2}$ (rearrangement)
+        \item $\vec{u}_\parallel = \frac{\vec{u} \cdot \vec{v}}{\lVert\vec{v}\rVert^2}\vec{v}$
     \end{enumerate}
 \end{proof}
+
+By this construction of $\vec{u}_\parallel$, $\vec{u}_\perp$ naturally falls out as $\vec{u} - \frac{\vec{u} \cdot \vec{v}}{\lVert\vec{v}\rVert^2}\vec{v}$.
 
 \subsection{Generalization}
 
@@ -267,6 +269,8 @@ the dot product is defined as:
 \[
     \vec{u} \cdot \vec{v} = \sum_{i = 1}^{n} u_i v_i = \lVert\vec{u}\rVert \lVert\vec{v}\rVert \cos{\theta} \quad \text{(proof in Appendix)}
 \]
+
+\section{The Cross Product}
 
 \appendix
 \section{Auxilliary Proofs}

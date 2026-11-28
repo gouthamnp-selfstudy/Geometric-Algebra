@@ -1,12 +1,15 @@
 \documentclass[12pt]{article}
 
 \usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amsthm}
 \usepackage[utf8]{inputenc}
 \usepackage[backend=biber, style=numeric]{biblatex}
 \usepackage{float}
 \usepackage[margin=1in]{geometry}
 \usepackage{graphicx}
 \usepackage[colorlinks=true, urlcolor=blue, citecolor=black, linkcolor=black]{hyperref}
+\usepackage{mathtools}
 \usepackage{pgfplots}
 \usepackage{parskip}
 \usepackage{tcolorbox}
@@ -15,8 +18,12 @@
 \usepackage{url}
 \usepackage{xcolor}
 \usetikzlibrary{arrows.meta}
+\usetikzlibrary{angles}
+\usetikzlibrary{quotes}
+\usetikzlibrary{calc}
 
-\newtcolorbox[auto counter]{notebox}[1][] {
+\newtcolorbox[auto counter]{notebox}[1][]
+{
     colback=yellow!10!white,
     colframe=yellow!50!black,
     fonttitle=\bfseries,
@@ -27,6 +34,10 @@
 \addbibresource{DotAndCross.bib}
 \pgfplotsset{compat=1.18}
 \newtheorem{definition}{Definition}
+\newtheorem*{corollary}{Corollary}
+\newtheorem*{lemma}{Lemma}
+
+\DeclareMathOperator{\sgn}{sgn}
 
 \setlength{\droptitle}{-2em}
 \title{Dot and Cross Product}
@@ -47,13 +58,308 @@ This is where we decide to define two multiplicative operations (these are mainl
 
 \section{The Dot Product}
 
-Let's think about it. Regarding direction, what useful information can be extracted out of this? You may be thinking ``how much do the two vectors align,'' and you'd be exactly right. The dot product is a way to represent how aligned vectors are in just a simple scalar.
+Let's think about it. Regarding direction, what useful information can be extracted out of this? You may be thinking ``how much do the two vectors align'', and you'd be exactly right. The dot product is a way to represent how aligned vectors are in just a simple scalar.
 
 \begin{notebox}
-    From here onwards, I will be using $e_1, e_2, e_3, \ldots, e_n$ instead of $i, j, k, \ldots, z$ for basis vectors.
+    From here onwards, I will be using $e_1, e_2, e_3, \ldots, e_n$ instead of $\hat{\imath}, \hat{\jmath}, \hat{k}, \ldots, \hat{z}$ for notating basis vectors.
 \end{notebox}
 
 Let us start with this: the dot product of any two vectors satisfies the following axioms \textup{\cite{DotAxioms}}
+
+\begin{definition}[Dot Product]
+    $\forall \vec{u}, \vec{v}, \vec{w} \in \mathbb{R}^n$ and $\forall a \in \mathbb{R}$, any operation $\cdot$ that takes in two vectors and outputs a scalar must follow these axioms:
+\end{definition}
+\begin{enumerate}
+    \item $\vec{v} \cdot \vec{w} = \vec{w} \cdot \vec{v}$ (commutativity)
+    \item $\vec{v} \cdot (\vec{u} + \vec{w}) = \vec{v} \cdot \vec{u} + \vec{v} \cdot \vec{w}$ (distributivity)
+    \item $(a\vec{v}) \cdot \vec{w} = a(\vec{v} \cdot \vec{w})$ (homogeneity)
+    \item $\vec{v} \cdot \vec{v} > 0$; $\vec{v} = \vec{0} \iff \vec{v} \cdot \vec{v} = 0$ (positive definiteness)
+\end{enumerate}
+
+From this, we can define some additional properties:
+\begin{definition}[Magnitude]
+    $\lVert\vec{v}\rVert \coloneq \sqrt{\vec{v} \cdot \vec{v}}$
+\end{definition}
+\begin{definition}[Orthogonality]
+    $\vec{v} \cdot \vec{w} = 0 \iff$ $\vec{v}$ and $\vec{w}$ are orthogonal
+\end{definition}
+
+\subsection{Magnitude and Algebra}
+
+Now, you may be wondering why the dot product of a vector with itself equals the magnitude of the vector. Using these two definitions, let us construct the Euclidean metric using two vectors $\mathbf{e_1}$ and $\mathbf{e_2}$, orthogonal to each other (they automatically satisfy the properties of basis vectors), with magnitudes of 1 (to define a metric, we must presuppose stuff).
+
+With this, let us define vectors $\vec{v} = ae_1 + be_2$. Let us now use the axioms and definitions provided to show that $\sqrt{\vec{v} \cdot \vec{v}} = \sqrt{a^2 + b^2} = \lVert\vec{v}\rVert$, where $\vec{v} = ae_1 + be_2$.
+
+\begin{proof}
+    \leavevmode
+    \begin{enumerate}
+        \item Let $\vec{v} = ae_1 + be_2$, where $a, b \in \mathbb{R}$
+        \item $\vec{v} \cdot \vec{v} = (ae_1 + be_2) \cdot (ae_1 + be_2) = aa(e_1 \cdot e_1) + ab(e_1 \cdot e_2) + ba(e_2 \cdot e_1) + bb(e_2 \cdot e_2)$ (distributivity and homogeneity)
+        \item $e_1 \cdot e_2 = e_2 \cdot e_1$ (commutativity)
+        \item $e_1 \cdot e_2 = 0$ (orthogonality)
+        \item $e_1 \cdot e_1 = e_2 \cdot e_2 $ (by definition)
+        \item $aa(e_1 \cdot e_1) + ab(e_1 \cdot e_2) + ba(e_2 \cdot e_1) + bb(e_2 \cdot e_2) = aa + bb = a^2 + b^2$ (substitution)
+        \item $\lVert\vec{v}\rVert = \sqrt{\vec{v} \cdot \vec{v}} = \sqrt{a^2 + b^2}$ (substitution)
+    \end{enumerate}
+\end{proof}
+
+\begin{corollary}[Generalization to Euclidean Metric]
+    Using the properties of the orthonormal basis vectors $e_1$ and $e_2$ demonstrated above, the dot product of any two vectors $\vec{u} = ae_1 + be_2$ and $\vec{v} = ce_1 + de_2$ generalizes to:
+    \[
+        \vec{u} \cdot \vec{v} = ac + bd
+    \]
+\end{corollary}
+
+\subsection{Law of Cosines}
+
+You may have seen $\vec{u} \cdot \vec{v} = \lVert\vec{u}\rVert\lVert\vec{v}\rVert\cos{\theta}$, where $\theta$ is the angle between the vectors.
+
+Well, let's see how we get there from our previous work with the dot product.
+
+Let us assume the Law of Cosines is true (proof attached in Appendix~\ref{app:loc}), meaning $c^2 = a^2 + b^2 - 2ab\cos(\gamma)$, where $c$ is the side opposite to $\angle \gamma$, as shown below ($\triangle ABC$):
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \coordinate (C) at (0,0);
+        \coordinate (A) at (5,1);
+        \coordinate (B) at (3,4);
+
+        \filldraw[draw=black, fill=blue!20, thick] (C) -- (A) -- (B) -- cycle;
+
+        \path (C) -- node[below, yshift=-1mm] {$b$} (A);
+        \path (A) -- node[right, yshift=+2mm] {$c$} (B);
+        \path (B) -- node[left, yshift=+2mm] {$a$} (C);
+        
+        \pic [draw, angle radius=1cm, "$\gamma$"] {angle = A--C--B};
+        \pic [draw, angle radius=1cm, "$\alpha$"]  {angle = B--A--C};
+        \pic [draw, angle radius=1cm, "$\beta$"] {angle = C--B--A};
+
+        \node[left, xshift=-2pt] at (C) {C};
+        \node[right, xshift=+2pt] at (A) {A};
+        \node[above, yshift=+2pt] at (B) {B};
+    \end{tikzpicture}
+    \caption{$\triangle ABC$}
+\end{figure}
+
+\begin{proof}
+    \leavevmode
+    \begin{enumerate}
+        \item Let us construct a triangle using vectors $\vec{a}$ and $\vec{b}$
+        \begin{figure}[H]
+            \centering
+            \begin{tikzpicture}
+                \coordinate (C) at (0,0);
+                \coordinate (A) at (5,1);
+                \coordinate (B) at (3,4);
+
+                \fill[fill=blue!20] (C) -- (A) -- (B) -- cycle;
+                \draw[->, >=stealth, thick] (C) -- (A);
+                \draw[->, >=stealth, thick] (A) -- (B);
+                \draw[->, >=stealth, thick] (C) -- (B);
+
+                \path (C) -- node[below, yshift=-1mm] {$\vec{b}$} (A);
+                \path (A) -- node[right, yshift=+2mm] {$\vec{a} - \vec{b}$} (B);
+                \path (B) -- node[left, yshift=+2mm] {$\vec{a}$} (C);
+                
+                \pic [draw, angle radius=1cm, "$\gamma$"] {angle = A--C--B};
+                \pic [draw, angle radius=1cm, "$\alpha$"]  {angle = B--A--C};
+                \pic [draw, angle radius=1cm, "$\beta$"] {angle = C--B--A};
+
+                \node[left, xshift=-2pt] at (C) {C};
+                \node[right, xshift=+2pt] at (A) {A};
+                \node[above, yshift=+2pt] at (B) {B};
+            \end{tikzpicture}
+            \caption{$\triangle ABC$ (with vectors)}
+        \end{figure}
+        \item $\vec{c} \coloneq \vec{a} - \vec{b}$ (assignment)
+        \item $\vec{c} \cdot \vec{c} = (\vec{a} - \vec{b}) \cdot (\vec{a} - \vec{b})$ (substitution)
+        \item $\vec{c} \cdot \vec{c} = \vec{a} \cdot \vec{a} + \vec{b} \cdot \vec{b} - \vec{a} \cdot \vec{b} - \vec{b} \cdot \vec{a} = \vec{a} \cdot \vec{a} + \vec{b} \cdot \vec{b} - 2(\vec{a} \cdot \vec{b})$ (distributivity and commutativity)
+        \item $\vec{c} \cdot \vec{c} = \lVert\vec{c}\rVert^2 =  \lVert\vec{a}\rVert^2 +  \lVert\vec{b}\rVert^2 - 2(\vec{a}\cdot \vec{b})$ (by definition)
+        \item Since these vectors are defined in a Euclidean metric, their lengths must equal the geometric lengths of the triangle's sides. Therefore, this equation is equivalent to the Law of Cosines.
+    \end{enumerate}
+\end{proof}
+
+\begin{corollary}[Angle Between Two Vectors]
+    Since $\vec{u} \cdot \vec{v} = \lVert\vec{u}\rVert\lVert\vec{v}\rVert\cos{\theta}$, $\theta = \arccos{\frac{\vec{u} \cdot \vec{v}}{\lVert\vec{u}\rVert\lVert\vec{v}\rVert}}$
+\end{corollary}
+
+\subsection{Projection}
+
+We can imagine the a vector as having both a parallel and perpendicular component to another vector, as illustrated below:
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \coordinate (O) at (0,0);
+        \coordinate (U) at (3,4);
+        \coordinate (V) at (5,1);
+
+        \draw[->, >=stealth, thick] (O) -- (U);
+        \draw[->, >=stealth, thick] (O) -- (V);
+        \draw[->, blue, >=stealth, thick] ($(O)!(U)!(V)$) -- (U);
+        \draw[->, blue, >=stealth, thick] (O) -- ($(O)!(U)!(V)$);
+
+        \path (O) -- node[above, xshift=-3pt, yshift=+1.5pt] {$\vec{u}$} (U);
+        \path (O) -- node[below, yshift=-1.5pt] {$\vec{v}$} (V);
+        \path (U) -- node[right, blue] {$\vec{u}_\perp$} ($(O)!(U)!(V)$);
+        \path (O) -- node[above, blue] {$\vec{u}_\parallel$} ($(O)!(U)!(V)$);
+        
+        \pic [draw, angle radius=1cm, "$\theta$"] {angle = V--O--U};
+    \end{tikzpicture}
+    \caption{$\vec{u}_\parallel$ and $\vec{u}_\perp$}
+\end{figure}
+
+Let's see what we can do to get $\vec{u}_\parallel$ (the ``projection'' of $\vec{u}$ onto $\vec{v}$).
+\vspace{\baselineskip}
+
+\begin{definition}[Parallel Vectors]
+    A vector $\vec{v}$ is parallel to another $\iff \cos(\theta) = \pm 1$ (from geometry). 
+\end{definition}
+
+\begin{lemma}[A Vector is Parallel with Its Span]~\\
+    $\Rightarrow \forall c \in \mathbb{R} \setminus \{0\}, \vec{u} = c\vec{v} \implies \cos{\theta} = \frac{\vec{u} \cdot \vec{v}}{\lVert\vec{u}\rVert \lVert{\vec{v}}\rVert} = \pm 1$.
+    \[
+        \cos{\theta} = \frac{\vec{v} \cdot c\vec{v}}{\lVert\vec{v}\rVert \lVert{c\vec{v}}\rVert} = \frac{c(\vec{v} \cdot \vec{v})}{\lvert c \rvert(\lVert\vec{v}\rVert \lVert{\vec{v}}\rVert)} = \sgn{c}\frac{\lVert\vec{v}\rVert^2}{\lVert\vec{v}\rVert^2} = \sgn{c}
+    \]
+    where $\lVert c\vec{v}\rVert=\lvert c\rvert\lVert\vec{v}\rVert$ follows from homogeneity of the dot product in each slot.
+
+    $\Leftarrow \cos{\theta} = \frac{\vec{u} \cdot \vec{v}}{\lVert\vec{u}\rVert \lVert{\vec{v}}\rVert} = \pm 1 \implies \vec{u} = c\vec{v}, \forall c \in \mathbb{R} \setminus \{0\}$.
+    \[
+        \begin{gathered}
+            \hat{u} = \frac{\vec{u}}{\lVert\vec{u}\rVert}, \hat{v} = \frac{\vec{v}}{\lVert\vec{v}\rVert} \\
+            \hat{u} \cdot \hat{v} = \cos{\theta} = \epsilon = \pm 1 \\
+            \lVert\hat{u} - \epsilon\hat{v}\rVert^2 = (\hat{u} - \epsilon\hat{v}) \cdot (\hat{u} - \epsilon\hat{v}) = \hat{u} \cdot \hat{u} + \epsilon\epsilon(\hat{v} \cdot \hat{v}) - 2\epsilon(\hat{u} \cdot \hat{v}) = 1 + 1 - 2 = 0
+        \end{gathered}
+    \]
+    By positive definiteness, 
+    \[
+        \begin{gathered}
+            \hat{u} - \epsilon\hat{v} = 0 \\
+            \hat{u} = \epsilon\hat{v} \\
+            \vec{u} = \lVert\vec{u}\rVert\epsilon\hat{v}
+        \end{gathered}
+    \]
+
+    Let $c = \lVert\vec{u}\rVert\epsilon$, where $\lVert\vec{u}\rVert \neq \vec{0}$.
+    \[
+        c \begin{cases} 
+            > 0 & \text{if } \epsilon = 1 \\ 
+            < 0 & \text{if } \epsilon = -1 
+        \end{cases}
+    \]
+    Therefore, the range of $c$ is $\mathbb{R}^+ \cup \mathbb{R}^-$, which is $\mathbb{R} \setminus \{0\}$
+\end{lemma}
+\hfill $\square$
+
+By the previous lemma, we can construct the projection of $\vec{u}$ onto $\vec{v}$, $proj_{\vec{v}}\vec{u}$.
+\begin{proof}
+    \leavevmode
+    \begin{enumerate}
+        \item $\vec{u} = \vec{u}_\parallel + \vec{u}_\perp = c\vec{v} + \vec{u}_\perp$, where $c \in \mathbb{R} \setminus \{0\}$
+    \end{enumerate}
+\end{proof}
+
+\subsection{Generalization}
+
+We can easily generalize the dot product for higher dimensions, as any two vectors can cover at most a 2D plane. For an $n$-dimensional Euclidean metric, where $\vec{u} = \sum u_i e_i$ and $\vec{v} = \sum v_i e_i$ (or explicitly, $\vec{u} = u_1e_1 + \cdots + {u_n}{e_n}$ and $\vec{v} = v_1e_1 + \cdots + {v_n}{e_n}$), 
+the dot product is defined as:
+\[
+    \vec{u} \cdot \vec{v} = \sum_{i = 1}^{n} u_i v_i = \lVert\vec{u}\rVert \lVert\vec{v}\rVert \cos{\theta} \quad \text{(proof in Appendix)}
+\]
+
+\appendix
+\section{Auxilliary Proofs}
+\subsection{Law of Cosines Proof}\label{app:loc}
+\begin{proof}
+    \leavevmode
+    \begin{enumerate}
+        \item Let us construct a triangle $\triangle ABC$
+        \begin{figure}[H]
+            \centering
+            \begin{tikzpicture}
+                \coordinate (C) at (0,0);
+                \coordinate (A) at (5,1);
+                \coordinate (B) at (3,4);
+
+                \filldraw[draw=black, fill=blue!20, thick] (C) -- (A) -- (B) -- cycle;
+
+                \path (C) -- node[below, yshift=-1mm] {$b$} (A);
+                \path (A) -- node[right, yshift=+2mm] {$c$} (B);
+                \path (B) -- node[left, yshift=+2mm] {$a$} (C);
+                
+                \pic [draw, angle radius=1cm, "$\gamma$"] {angle = A--C--B};
+                \pic [draw, angle radius=1cm, "$\alpha$"]  {angle = B--A--C};
+                \pic [draw, angle radius=1cm, "$\beta$"] {angle = C--B--A};
+
+                \node[left, xshift=-2pt] at (C) {C};
+                \node[right, xshift=+2pt] at (A) {A};
+                \node[above, yshift=+2pt] at (B) {B};
+            \end{tikzpicture}
+            \caption{$\triangle ABC$ (same as previous)}
+        \end{figure}
+        \item Let us drop an altitude from $B$ to $\overline{CA}$ (or $a$)
+        \begin{figure}[H]
+            \centering
+            \begin{tikzpicture}
+                \coordinate (C) at (0,0);
+                \coordinate (A) at (5,1);
+                \coordinate (B) at (3,4);
+
+                \filldraw[draw=black, fill=blue!20, thick] (C) -- (A) -- (B) -- cycle;
+
+                \draw[dashed, thick, red, shorten <= 0.5pt] (B) -- node[left, thin, yshift=-2pt] {$h$} ($(C)!(B)!(A)$) coordinate (H);
+
+                \pic [draw, angle radius=1cm, "$\gamma$"] {angle = A--C--B};
+                \pic [draw, angle radius=1cm, "$\alpha$"]  {angle = B--A--C};
+                \pic [draw, angle radius=0.25cm] {right angle = B--H--A};
+
+                \path (C) -- node[below, yshift=-1mm] {$b$} (A);
+                \path (A) -- node[right, yshift=+2mm] {$c$} (B);
+                \path (B) -- node[left, yshift=+2mm] {$a$} (C);
+
+                \node[left] at (C) {C};
+                \node[below right] at (A) {A};
+                \node[above] at (B) {B};
+            \end{tikzpicture}
+            \caption{Altitude dropped from $B$}
+        \end{figure}
+        \item Let us split $b$ into $x$ and $b - x$
+        \begin{figure}[H]
+            \centering
+            \begin{tikzpicture}
+                \coordinate (C) at (0,0);
+                \coordinate (A) at (5,1);
+                \coordinate (B) at (3,4);
+
+                \filldraw[draw=black, fill=blue!20, thick] (C) -- (A) -- (B) -- cycle;
+
+                \draw[dashed, thick, red, shorten <= 0.5pt] (B) -- node[left, thin, yshift=-2pt] {$h$} ($(C)!(B)!(A)$) coordinate (H);
+
+                \pic [draw, angle radius=1cm, "$\gamma$"] {angle = A--C--B};
+                \pic [draw, angle radius=1cm, "$\alpha$"]  {angle = B--A--C};
+                \pic [draw, angle radius=0.25cm] {right angle = B--H--A};
+
+                \path (C) -- node[below, sloped, yshift=-0.3mm] {$b - x$} (H);
+                \path (H) -- node[below, sloped, yshift=-1mm] {$x$} (A);
+                \path (A) -- node[right, yshift=+2mm] {$c$} (B);
+                \path (B) -- node[left, yshift=+2mm] {$a$} (C);
+
+                \node[left] at (C) {C};
+                \node[below right] at (A) {A};
+                \node[above] at (B) {B};
+            \end{tikzpicture}
+            \caption{Introduced dummy variable $x$}
+        \end{figure}
+        \item $c^2 - x^2 = h^2 = a^2 - {(b - x)}^2$ (Pythagorean Theorem)
+        \item $c^2 - x^2 = a^2 - b^2 + 2bx - x^2$ (transitivity and expansion)
+        \item $c^2 = a^2 - b^2 + 2bx$ (cancellation and rearrangement)
+        \item $a\cos{\gamma} = b - x$ (trigonometry)
+        \item $x = b - a\cos{\gamma}$ (rearrangement)
+        \item $c^2 = a^2 - b^2 + 2b(b - a\cos{\gamma})$ (substitution)
+        \item $c^2 = a^2 + b^2 - 2ab\cos(\gamma)$ (cancellation)
+    \end{enumerate}
+\end{proof}
 
 \printbibliography{}
 

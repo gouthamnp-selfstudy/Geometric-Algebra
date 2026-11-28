@@ -8,7 +8,6 @@
 
 <p align="center">
   <a href="https://github.com/gouthamnp-selfstudy/Geometric-Algebra/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=for-the-badge" alt="MIT License"></a>
-  <a href="https://github.com/gouthamnp-selfstudy/Geometric-Algebra/commits/main"><img src="https://img.shields.io/github/last-commit/gouthamnp-selfstudy/Geometric-Algebra?style=for-the-badge" alt="Last commit"></a>
   <img src="https://img.shields.io/badge/status-in%20progress-orange?style=for-the-badge" alt="Status: in progress">
   <img src="https://img.shields.io/badge/type-self%20study-blue?style=for-the-badge" alt="Type: self-study">
 </p>

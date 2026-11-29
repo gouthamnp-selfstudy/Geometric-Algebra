@@ -35,6 +35,7 @@
 \newtheorem{definition}{Definition}
 \newtheorem*{corollary}{Corollary}
 \newtheorem*{lemma}{Lemma}
+\newtheorem*{proposition}{Proposition}
 
 \DeclareMathOperator{\sgn}{sgn}
 
@@ -217,32 +218,32 @@ Let's see what we can do to get $\vec{u}_\parallel$ (the ``projection'' of $\vec
 \end{definition}
 
 \begin{lemma}[A Vector is Parallel with Its Span]
-    Let us assume $\vec{u}$ and $\vec{v}$ $\neq \vec{0}$
-    \\
-    $\Rightarrow \forall c \in \mathbb{R} \setminus \{0\}, \vec{u} = c\vec{v} \implies \cos{\theta} = \frac{\vec{u} \cdot \vec{v}}{\lVert\vec{u}\rVert \lVert{\vec{v}}\rVert} = \pm 1$.
-    \[
-        \cos{\theta} = \frac{\vec{v} \cdot c\vec{v}}{\lVert\vec{v}\rVert \lVert{c\vec{v}}\rVert} = \frac{c(\vec{v} \cdot \vec{v})}{\lvert c \rvert(\lVert\vec{v}\rVert \lVert{\vec{v}}\rVert)} = \sgn{c}\frac{\lVert\vec{v}\rVert^2}{\lVert\vec{v}\rVert^2} = \sgn{c}
-    \]
-    where $\lVert c\vec{v}\rVert=\lvert c\rvert\lVert\vec{v}\rVert$ follows from homogeneity of the dot product in each slot.
+    \begin{proof}
+        Let us assume $\vec{u}$ and $\vec{v}$ $\neq \vec{0}$
+        $\Rightarrow \exists c \in \mathbb{R} \setminus \{0\} \mid \vec{u} = c\vec{v} \implies \cos{\theta} = \frac{\vec{u} \cdot \vec{v}}{\lVert\vec{u}\rVert \lVert{\vec{v}}\rVert} = \pm 1$.
+        \[
+            \cos{\theta} = \frac{\vec{v} \cdot c\vec{v}}{\lVert\vec{v}\rVert \lVert{c\vec{v}}\rVert} = \frac{c(\vec{v} \cdot \vec{v})}{\lvert c \rvert(\lVert\vec{v}\rVert \lVert{\vec{v}}\rVert)} = \sgn{c}\frac{\lVert\vec{v}\rVert^2}{\lVert\vec{v}\rVert^2} = \sgn{c}
+        \]
+        where $\lVert c\vec{v}\rVert=\lvert c\rvert\lVert\vec{v}\rVert$ follows from homogeneity of the dot product in each slot.
 
-    $\Leftarrow \cos{\theta} = \frac{\vec{u} \cdot \vec{v}}{\lVert\vec{u}\rVert \lVert{\vec{v}}\rVert} = \pm 1 \implies \vec{u} = c\vec{v}, c \in \mathbb{R} \setminus \{0\}$.
-    \[
-        \begin{gathered}
-            \hat{u} = \frac{\vec{u}}{\lVert\vec{u}\rVert}, \hat{v} = \frac{\vec{v}}{\lVert\vec{v}\rVert} \\
-            \hat{u} \cdot \hat{v} = \cos{\theta} = \epsilon = \pm 1 \\
-            \lVert\hat{u} - \epsilon\hat{v}\rVert^2 = (\hat{u} - \epsilon\hat{v}) \cdot (\hat{u} - \epsilon\hat{v}) = \hat{u} \cdot \hat{u} + \epsilon\epsilon(\hat{v} \cdot \hat{v}) - 2\epsilon(\hat{u} \cdot \hat{v}) = 1 + 1 - 2 = 0
-        \end{gathered}
-    \]
-    By positive definiteness, 
-    \[
-        \begin{gathered}
-            \hat{u} - \epsilon\hat{v} = \vec{0} \\
-            \hat{u} = \epsilon\hat{v} \\
-            \vec{u} = \lVert\vec{u}\rVert\epsilon\hat{v} = \frac{\lVert\vec{u}\rVert\epsilon}{\lVert\vec{v}\rVert}\vec{v} = c\vec{v}
-        \end{gathered}
-    \]
+        $\Leftarrow \cos{\theta} = \frac{\vec{u} \cdot \vec{v}}{\lVert\vec{u}\rVert \lVert{\vec{v}}\rVert} = \pm 1 \implies \vec{u} = c\vec{v}, c \in \mathbb{R} \setminus \{0\}$.
+        \[
+            \begin{gathered}
+                \hat{u} = \frac{\vec{u}}{\lVert\vec{u}\rVert}, \hat{v} = \frac{\vec{v}}{\lVert\vec{v}\rVert} \\
+                \hat{u} \cdot \hat{v} = \cos{\theta} = \epsilon = \pm 1 \\
+                \lVert\hat{u} - \epsilon\hat{v}\rVert^2 = (\hat{u} - \epsilon\hat{v}) \cdot (\hat{u} - \epsilon\hat{v}) = \hat{u} \cdot \hat{u} + \epsilon\epsilon(\hat{v} \cdot \hat{v}) - 2\epsilon(\hat{u} \cdot \hat{v}) = 1 + 1 - 2 = 0
+            \end{gathered}
+        \]
+        By positive definiteness, 
+        \[
+            \begin{gathered}
+                \hat{u} - \epsilon\hat{v} = \vec{0} \\
+                \hat{u} = \epsilon\hat{v} \\
+                \vec{u} = \lVert\vec{u}\rVert\epsilon\hat{v} = \frac{\lVert\vec{u}\rVert\epsilon}{\lVert\vec{v}\rVert}\vec{v} = c\vec{v}
+            \end{gathered}
+        \]
+    \end{proof}
 \end{lemma}
-\hfill $\square$
 
 By the previous lemma, we can construct the projection of vector $\vec{u}$ onto $\vec{v}$, $\text{proj}_{\vec{v}}\vec{u}$.
 \begin{proof}
@@ -346,6 +347,51 @@ Well, let us construct this product in a Euclidean metric:
             \lVert\vec{u} \times \vec{v}\rVert^2 = \lVert\vec{u}\rVert^2\lVert\vec{v}\rVert^2\sin^2{\theta} = \lVert\vec{u}\rVert^2\lVert\vec{v}\rVert^2 - \lVert\vec{u}\rVert^2\lVert\vec{v}\rVert^2\cos^2{\theta} = \lVert\vec{u}\rVert^2\lVert\vec{v}\rVert^2 - \vec{u} \cdot \vec{v}
         \]
 \end{corollary}
+
+\begin{proposition}[Distributivity and Homogeneity]
+    Let $\vec{a} = a_1\mathbf{e_1} + a_2\mathbf{e_2} + a_3\mathbf{e_3}$, $\vec{b} = b_1\mathbf{e_1} + b_2\mathbf{e_2} + b_3\mathbf{e_3}$, $\vec{c} = c_1\mathbf{e_1} + c_2\mathbf{e_2} + c_3\mathbf{e_3}$, $\vec{d} = \vec{a} + \vec{b}$, and $\vec{f} = \vec{c} \times \vec{d}$.
+    \begin{proof}[Proof. Let us show that $\vec{f} = \vec{c} \times (\vec{a} + \vec{b}) = \vec{c} \times \vec{a} + \vec{c} + \vec{b}$ (distributivity)].
+        \leavevmode
+        \begin{enumerate}
+            \item Let us start with $\vec{f} = \vec{c} \times \vec{d}$:
+            \begin{enumerate}
+                \item $\vec{d} =  (a_1 + b_1)\mathbf{e_1} + (a_2 + b_2)\mathbf{e_2} + (a_3 + b_3)\mathbf{e_3}$
+                \item $\vec{f} = [(a_3 + b_3)c_2 - (a_2 + b_2)c_3]\mathbf{e_1} + [(a_1 + b_1)c_3 - (a_3 + b_3)c_1]\mathbf{e_2} + [(a_2 + b_2)c_1 - (a_1 + b_1)c_2]\mathbf{e_3}$
+            \end{enumerate}
+            \item Let us assume that $\vec{f} = \vec{c} \times \vec{a} + \vec{c} \times \vec{b}$ and show that is equivalent to the previous product:
+            \begin{enumerate}
+                \item $\vec{c} \times \vec{a} = (c_2a_3 - c_3a_2)\mathbf{e_1} + (c_3a_1 - c_1a_3)\mathbf{e_2} + (c_1a_2 - c_2a_1)\mathbf{e_3}$ and $\vec{c} \times \vec{b} = (c_2b_3 - c_3b_2)\mathbf{e_1} + (c_3b_1 - c_1b_3)\mathbf{e_2} + (c_1b_2 - c_2b_1)\mathbf{e_3}$
+                \item $\vec{f} = \vec{c} \times {a} + \vec{c} \times \vec{b} = (c_2a_3 - c_3a_2)\mathbf{e_1} + (c_3a_1 - c_1a_3)\mathbf{e_2} + (c_1a_2 - c_2a_1)\mathbf{e_3} + (c_2b_3 - c_3b_2)\mathbf{e_1} + (c_3b_1 - c_1b_3)\mathbf{e_2} + (c_1b_2 - c_2b_1)\mathbf{e_3} = (c_2a_3 + c_2b_3 - c_3a_2 - c_3b_2)\mathbf{e_1} + (c_3a_1 + c_3b_1 - c_1a_3 - c_1b_3)\mathbf{e_2} + (c_1a_2 + c_1b_2- c_2a_1 - c_2b_1)\mathbf{e_3} = [(a_3 + b_3)c_2 - (a_2 + b_2)c_3]\mathbf{e_1} + [(a_1 + b_1)c_3 - (a_3 + b_3)c_1]\mathbf{e_2} + [(a_2 + b_2)c_1 - (a_1 + b_1)c_2]\mathbf{e_3}$
+            \end{enumerate}
+        \end{enumerate}
+    \end{proof}
+
+    \begin{proof}[Proof. Let us now show that $\vec{c} \times k\vec{a} = k(\vec{c} \times \vec{a})$]
+        \leavevmode
+        \begin{enumerate}
+            \item Let us start with $\vec{c} \times k\vec{a}$:
+            \begin{enumerate}
+                \item $\vec{c} \times k\vec{a} = (kc_2a_3 - kc_3a_2)\mathbf{e_1} + (kc_3a_1 - kc_1a_3)\mathbf{e_2} + (kc_1a_2 - kc_2a_1)\mathbf{e_3} = k[(c_2a_3 - c_3a_2)\mathbf{e_1} + (c_3a_1 - c_1a_3)\mathbf{e_2} + (c_1a_2 - c_2a_1)\mathbf{e_3}]$
+            \end{enumerate}
+            \item Let us assume that $\vec{c} \times k\vec{a} = k(\vec{c} \times \vec{a})$ and show that is equivalent to the previous product:
+            \begin{enumerate}
+                \item $k(\vec{c} \times \vec{a}) = k[(c_2a_3 - c_3a_2)\mathbf{e_1} + (c_3a_1 - c_1a_3)\mathbf{e_2} + (c_1a_2 - c_2a_1)\mathbf{e_3}]$
+            \end{enumerate}
+        \end{enumerate}
+    \end{proof}
+\end{proposition}
+
+\begin{corollary}
+    The cross product formula also works for parallel and zero vectors (this corollary is trivial and is left to readers).
+\end{corollary}
+
+\begin{notebox}
+    You will frequently encounter the cross product in physics, so make sure you understand the underlying geometric and algebraic concepts.
+\end{notebox}
+
+\subsection{The Triple Scalar Product}
+
+This could easily go in as a corollary, but I would like to explore the geometric idea of the triple scalar product further. To start, let me define the triple scalar product, also know as the area of a parallelepiped (3-dimensional parallelogram). For any three vectors $\vec{u}, \vec{v}, \vec{w}$, $V_\text{ppd} = \lvert\vec{u} \cdot (\vec{v} \times \vec{w})\rvert$.
 
 \appendix
 \section{Auxilliary Proofs}

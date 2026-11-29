@@ -17,3 +17,4 @@ WhatAreVectors/media
 settings.json
 **/__pycache__/
 *.py[cod]
+*.bbl-SAVE-ERROR

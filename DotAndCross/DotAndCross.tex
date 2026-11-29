@@ -48,17 +48,17 @@
 \maketitle
 \section{Introduction}
 
-Now that we've covered vectors, you're probably wondering, apart from adding them and scaling them to represent displacement and what not, what else can we do with them?
+Now that we've covered vectors, you're probably wondering, apart from adding them and scaling them to represent displacement and whatnot, what else can we do with them?
 
-Naturally, the next thing that comes to mind when dealing with mathematical objects is multiplication. Well, how do we multiply vectors, objects that represent both magnitude and direction.
+Naturally, the next thing that comes to mind when dealing with mathematical objects is multiplication. Well, how do we multiply vectors, objects that represent both magnitude and direction?
 
-Magnitude is the easy part. Multiplying two vectors' magnitudes is just normal multiplication. But how do we multiply direction. If we try to multiply the angles together, we'll get some weird result that doesn't correspond to either vector and will be of no use.
+Magnitude is the easy part. Multiplying two vectors' magnitudes is just normal multiplication. But how do we multiply direction? If we try to multiply the angles together, we'll get some weird result that doesn't correspond to either vector and is of no use.
 
-This is where we decide to define two multiplicative operations (these are mainlyu driven by historical inertia but are widely accepted and commonly used): the dot product and the cross product.
+This is where we decide to define two multiplicative operations (these are mainly driven by historical inertia but are widely accepted and commonly used): the dot product and the cross product.
 
 \section{The Dot Product}
 
-Let's think about it. Regarding direction, what useful information can be extracted out of this? You may be thinking ``how much do the two vectors align'', and you'd be exactly right. The dot product is a way to represent how aligned vectors are in just a simple scalar.
+Let's think about it. Regarding direction, what useful information can be extracted from this? You may be thinking ``how much do the two vectors align'', and you'd be exactly right. The dot product is a way to represent how aligned vectors are in just a simple scalar.
 
 \begin{notebox}
     From here onwards, I will be using $\mathbf{e_1}, \mathbf{e_2}, \mathbf{e_3}, \ldots, \mathbf{e_n}$ instead of $\hat{\imath}, \hat{\jmath}, \hat{k}, \ldots, \hat{z}$ for notating basis vectors.
@@ -186,7 +186,7 @@ Let us assume the Law of Cosines is true (proof attached in Appendix~\ref{app:lo
 
 \subsection{Projection}
 
-We can imagine the a vector as having both a parallel and perpendicular component to another vector, as illustrated below:
+We can imagine a vector as having both a parallel and perpendicular component to another vector, as illustrated below:
 
 \begin{figure}[H]
     \centering
@@ -272,7 +272,7 @@ By the previous lemma, we can construct the projection of vector $\vec{u}$ onto 
 \end{definition}
 \bigskip
 \begin{corollary}[Direction Cosines]
-    If we're only given a set of angles, $\theta_1, \theta_2, \ldots, \theta_n$ and a magnitude $F$ for a vector $\vec{F}$ in a Euclidean metric (common in physics problems), we can calculate each vector component using:
+    If we're only given a set of angles, $\theta_1, \theta_2, \ldots, \theta_n$, and a magnitude $F$ for a vector $\vec{F}$ in a Euclidean metric (common in physics problems), we can calculate each vector component using:
     \[
         \vec{F}_i = \text{proj}_\mathbf{e_i}\vec{F} = \vec{F} \cdot \mathbf{e_i} = F\cos{\theta_i}\mathbf{e_i} \quad \forall i \in \{1, 2, \ldots, n\}
     \]
@@ -280,15 +280,15 @@ By the previous lemma, we can construct the projection of vector $\vec{u}$ onto 
 
 \subsection{Generalization}
 
-We can easily generalize the dot product for higher dimensions, as any two vectors can cover at most a 2D plane. For an $n$-dimensional Euclidean metric, where $\vec{u} = \sum u_i \mathbf{e_i}$ and $\vec{v} = \sum v_i \mathbf{e_i}$ (or explicitly, $\vec{u} = u_1\mathbf{e_1} + \cdots + {u_n}{\mathbf{e_n}}$ and $\vec{v} = v_1\mathbf{e_1} + \cdots + {v_n}{\mathbf{e_n}}$), 
+We can easily generalize the dot product to higher dimensions, since any two vectors can span at most a 2D plane. For an $n$-dimensional Euclidean metric, where $\vec{u} = \sum u_i \mathbf{e_i}$ and $\vec{v} = \sum v_i \mathbf{e_i}$ (or explicitly, $\vec{u} = u_1\mathbf{e_1} + \cdots + {u_n}{\mathbf{e_n}}$ and $\vec{v} = v_1\mathbf{e_1} + \cdots + {v_n}{\mathbf{e_n}}$), 
 the dot product is defined as:
 \[
-    \vec{u} \cdot \vec{v} = \sum_{i = 1}^{n} u_i v_i = \lVert\vec{u}\rVert \lVert\vec{v}\rVert \cos{\theta} \quad \text{(proof in Appendix)}
+    \vec{u} \cdot \vec{v} = \sum_{i = 1}^{n} u_i v_i = \lVert\vec{u}\rVert \lVert\vec{v}\rVert \cos{\theta} \quad \text{(proof in Appendix~\ref{app:dot})}
 \]
 
 \section{The Cross Product}
 
-Mathematicians love abusing notation, don't they. First, they took away $\cdot$ for the dot product, and now they're taking away $\times$ for the cross product. Well, what is the cross product? Imagine you want to pack multiple pieces of information about two vectors into one: how orthogonal they are, which way the area is pointing (clockwise or counterclockwise), and a vector orthogonal to two vectors in a 3D space (\href{https://en.wikipedia.org/wiki/Seven-dimensional_cross_product#Consequences_of_the_defining_properties}{since any other dimension other than 7D doesn't work}).
+Mathematicians love abusing notation, don't they? First, they took away $\cdot$ for the dot product, and now they're taking away $\times$ for the cross product. Well, what is the cross product? Imagine you want to pack multiple pieces of information about two vectors into one: how orthogonal they are, which way the area is pointing (clockwise or counterclockwise), and a vector orthogonal to two vectors in a 3D space (\href{https://en.wikipedia.org/wiki/Seven-dimensional_cross_product#Consequences_of_the_defining_properties}{since any dimension other than 7D doesn't work}).
 
 Well, let us construct this product in a Euclidean metric:
 
@@ -296,58 +296,60 @@ Well, let us construct this product in a Euclidean metric:
     \leavevmode
     \begin{enumerate}
         \item First, let $\vec{w} = \vec{u} \times \vec{v} = w_1\mathbf{e_1} + w_2\mathbf{e_2} + w_3\mathbf{e_3}$ be a vector orthogonal to $\vec{u} = u_1\mathbf{e_1} + u_2\mathbf{e_2} + u_3\mathbf{e_3}$ and $\vec{v} = v_1\mathbf{e_1} + v_2\mathbf{e_2} + v_3\mathbf{e_3}$; therefore, $\vec{w} \cdot \vec{u} = \vec{w} \cdot \vec{v} = 0$.
-        \item Next, establish the additional properties this product needs:
-        \begin{enumerate}
-            \item The cross product measures the area of a parallelogram, so $\lVert\vec w\rVert = \lVert\vec{u}\rVert\lVert\vec{v}\rVert\sin{\theta}$ if $\lVert\vec{u}\rVert\lVert\vec{v}\rVert > 0$ and $\lVert\vec w\rVert = 0$ otherwise.
-            \item The right-hand rule:
-            \[
-                \begin{gathered}
-                    \mathbf{e_1} \times \mathbf{e_2} = \mathbf{e_3}\\
-                    \mathbf{e_2} \times \mathbf{e_1} = -\mathbf{e_3}\\
-                    \mathbf{e_3} \times \mathbf{e_1} = \mathbf{e_2}\\
-                    \mathbf{e_1} \times \mathbf{e_3} = -\mathbf{e_2}\\
-                    \mathbf{e_2} \times \mathbf{e_3} = \mathbf{e_1}\\
-                    \mathbf{e_3} \times \mathbf{e_2} = -\mathbf{e_1}
-                \end{gathered}
-            \]
-            % \item $\vec{a} \times (\vec{b} + \vec{c}) = \vec{a} \times \vec{b} + \vec{a} \times \vec{c}$ (distributivity)
-        \end{enumerate}
-        \item Consider three cases:
-        \begin{enumerate}
-            \item Degenerate cases. Positive definiteness turns $\lVert\vec w\rVert = 0$ into $\vec w = \vec 0$:
-            \begin{itemize}
-                \item $\vec{u} \parallel \vec{v} \implies \cos{\theta} = \pm 1 \implies \sin{\theta} = 0 \implies \lVert\vec w\rVert = \lVert\vec{u}\rVert\lVert\vec{v}\rVert\sin{\theta} = 0 \implies \vec{w} = \vec{0}$.
-                \item $\vec{u} = 0 \text{ or } \vec{v} = \vec{0} \implies \lVert\vec w\rVert = 0 \implies \vec{w} = \vec{0}$
-            \end{itemize}
-            \item Non-dengerate case. Starting with  $\vec{w} \cdot \vec{u} = \vec{w} \cdot \vec{v} = 0$ 
-            \begin{enumerate}
-                \item $\vec{w} \cdot \vec{u} = w_1u_1 + w_2u_2 + w_3u_3$ and $\vec{w} \cdot \vec{v} = w_1v_1 + w_2v_2 + w_3v_3$ (expansion)
-                \item $u_1v_1w_1 + u_2v_1w_2 + u_3v_1w_3 = u_1v_1w_1 + u_1v_2w_2 + u_1v_3w_3 = 0$ (multiplication)
-                \item $(u_2v_1 - u_1v_2)w_2 + (u_3v_1 - u_1b_3)w_3$ (subtraction)
-                \item $(u_2v_1 - u_1v_2)w_2 = -(u_3v_1 - u_1v_3)w_3 = (u_1v_3 - u_3v_1)w_3$ (rearrangement)
-                \item $\frac{w_2}{w_3} = \frac{k(u_2v_1 - u_1v_2)}{k(u_1v_3 - u_3v_1)}$ (ratio)
-                \item $w_2 = k(u_1v_3 - u_3v_1)$ and $w_3 = k(u_2v_1 - u_1v_2)$ (rearrangement)
-                \item $u_1w_1 + u_2[k(u_1v_3 - u_3v_1)] + u_3[k(u_2v_1 - u_1v_2)] = u_1w_1 + k(u_1u_2v_3 - u_3u_2v_1 + u_3u_2v_1 - u_1u_3v_2) = u_1w_1 + k(u_1u_2v_3 - u_1u_3v_2) = 0$ (substitution)
-                \item $w_1 =  -k(u_2v_3 - u_3v_2) = k(u_3v_2 - u_2v_3)$ (division)
-                \item $\vec{w} = \vec{u} \times \vec{v} = k(u_3v_2 - u_2v_3)\mathbf{e_1} + k(u_1v_3 - u_3v_1)\mathbf{e_2} + k(u_2v_1 - u_1v_2)\mathbf{e_3}$
-            \end{enumerate}
-        \end{enumerate}
+        \item Next, establish the additional property this product needs, the \href{https://en.wikipedia.org/wiki/Right-hand_rule}{right-hand rule}:
+        \[
+            \begin{gathered}
+                \mathbf{e_1} \times \mathbf{e_2} = \mathbf{e_3}\\
+                \mathbf{e_2} \times \mathbf{e_1} = -\mathbf{e_3}\\
+                \mathbf{e_3} \times \mathbf{e_1} = \mathbf{e_2}\\
+                \mathbf{e_1} \times \mathbf{e_3} = -\mathbf{e_2}\\
+                \mathbf{e_2} \times \mathbf{e_3} = \mathbf{e_1}\\
+                \mathbf{e_3} \times \mathbf{e_2} = -\mathbf{e_1}
+            \end{gathered}
+        \]
+        \item $\vec{w} \cdot \vec{u} = w_1u_1 + w_2u_2 + w_3u_3$ and $\vec{w} \cdot \vec{v} = w_1v_1 + w_2v_2 + w_3v_3$ (expansion)
+        \item $u_1v_1w_1 + u_2v_1w_2 + u_3v_1w_3 = u_1v_1w_1 + u_1v_2w_2 + u_1v_3w_3 = 0$ (multiplication)
+        \item $(u_2v_1 - u_1v_2)w_2 + (u_3v_1 - u_1b_3)w_3$ (subtraction)
+        \item $(u_2v_1 - u_1v_2)w_2 = -(u_3v_1 - u_1v_3)w_3 = (u_1v_3 - u_3v_1)w_3$ (rearrangement)
+        \item $\frac{w_2}{w_3} = \frac{k(u_2v_1 - u_1v_2)}{k(u_1v_3 - u_3v_1)}$ (ratio)
+        \item $w_2 = k(u_1v_3 - u_3v_1)$ and $w_3 = k(u_2v_1 - u_1v_2)$ (rearrangement)
+        \item $u_1w_1 + u_2[k(u_1v_3 - u_3v_1)] + u_3[k(u_2v_1 - u_1v_2)] = u_1w_1 + k(u_1u_2v_3 - u_3u_2v_1 + u_3u_2v_1 - u_1u_3v_2) = u_1w_1 + k(u_1u_2v_3 - u_1u_3v_2) = 0$ (substitution)
+        \item $w_1 =  -k(u_2v_3 - u_3v_2) = k(u_3v_2 - u_2v_3)$ (division)
+        \item $\vec{w} = \vec{u} \times \vec{v} = k(u_3v_2 - u_2v_3)\mathbf{e_1} + k(u_1v_3 - u_3v_1)\mathbf{e_2} + k(u_2v_1 - u_1v_2)\mathbf{e_3}$
         \item Test $\mathbf{e_1} \times \mathbf{e_2} = \mathbf{e_3}$
         \begin{enumerate}
-            \item $\mathbf{e_1} \times \mathbf{e_2} = k(0)\mathbf{e_1} + k(0)\mathbf{e_2} + k(-1)\mathbf{e_3} = -k\mathbf{e_3}$ {substitution}
+            \item $\mathbf{e_1} \times \mathbf{e_2} = k(0)\mathbf{e_1} + k(0)\mathbf{e_2} + k(-1)\mathbf{e_3} = -k\mathbf{e_3}$ (substitution)
             \item $-k = 1$, so $k = -1$
         \end{enumerate}
-        \item $\vec{w} = \vec{u} \times \vec{v} = -(u_3v_2 - u_2v_3)\mathbf{e_1} + -(u_1v_3 - u_3v_1)\mathbf{e_2} + -(u_2v_1 - u_1v_2)\mathbf{e_3} = (u_2v_3 - u_3v_2)\mathbf{e_1} + (u_3v_1 - u_1v_3)\mathbf{e_2} + (u_1v_2 - u_2v_1)\mathbf{e_3}$
+        \item $\vec{w} = \vec{u} \times \vec{v} = - (u_3v_2 - u_2v_3)\mathbf{e_1} + - (u_1v_3 - u_3v_1)\mathbf{e_2} + -(u_2v_1 - u_1v_2)\mathbf{e_3} = (u_2v_3 - u_3v_2)\mathbf{e_1} + (u_3v_1 - u_1v_3)\mathbf{e_2} + (u_1v_2 - u_2v_1)\mathbf{e_3}$
     \end{enumerate}
 \end{proof}
 
-\begin{corollary}[Lagrange's identity]
-    Property 2(a) allows for interesting construction known as Lagrange's identity (uses the Pythagorean identity):
-        \[
-            \lVert\vec{u} \times \vec{v}\rVert^2 = \lVert\vec{u}\rVert^2\lVert\vec{v}\rVert^2\sin^2{\theta} = \lVert\vec{u}\rVert^2\lVert\vec{v}\rVert^2 - \lVert\vec{u}\rVert^2\lVert\vec{v}\rVert^2\cos^2{\theta} = \lVert\vec{u}\rVert^2\lVert\vec{v}\rVert^2 - \vec{u} \cdot \vec{v}
-        \]
-\end{corollary}
+\begin{proposition}[Relation to the Dot Product]
+    Let us try to prove $\lVert\vec{u} \times \vec{v}\rVert^2 = \lVert\vec{u}\rVert^2\lVert\vec{v}\rVert^2 - \vec{u} \cdot \vec{v}$ (Lagrange's identity) by assuming it's true and showing that the LHS and RHS are equivalent.
+    \begin{proof}
+        \leavevmode
+        \begin{enumerate}
+            \item Let us begin by expanding the RHS of Lagrange's identity:
+            $\lVert\vec{u}\rVert^2\lVert\vec{v}\rVert^2 - {(\vec{u} \cdot \vec{v})}^2 \\ = (u_1^2 + u_2^2 + u_3^2)(v_1^2 + v_2^2 + v_3^2) - {(u_1v_1 + u_2v_2 + u_3v_3)}^2 = u_1^2v_1^2 + u_2^2v_2^2 + u_3^2v_3^2 + u_1^2v_2^2 + u_2^2v_1^2 + u_2^2v_3^2 + u_3^2v_2^2 + u_1^2v_3^2 + u_3^2v_1^2 - u_1^2v_1^2 - u_2^2v_2^2 - u_3^2v_3^2 - 2u_1u_2v_1v_2 - 2u_1u_3v_1v_3 - 2u_2u_3v_2v_3 = {(u_2v_3 - u_3v_2)}^2 + {(u_1v_3 - u_3v_1)}^2 + {(u_1v_2 - u_2v_1)}^2$
+            \item Let us now work with the LHS of Lagrange's identity:
+            $\lVert\vec{u} \times \vec{v}\rVert^2 = {(u_2v_3 - u_3v_2)}^2 + {(u_3v_1 - u_1v_3)}^2 + {(u_1v_2 - u_2v_1)}^2 = {(u_2v_3 - u_3v_2)}^2 + {(u_1v_3 - u_3v_1)}^2 + {(u_1v_2 - u_2v_1)}^2$
+        \end{enumerate}
+    \end{proof}
+\end{proposition}
 
+\begin{corollary}[Lagrange's Identity]
+    Since $\lVert\vec{u} \times \vec{v}\rVert^2 = \lVert\vec{u}\rVert^2\lVert\vec{v}\rVert^2 - \vec{u} \cdot \vec{v}$, we can convert this into the Pythagorean identity for non-zero vector $\vec{u}$ and $\vec{v}$:
+    \[
+        \lVert\vec{u} \times \vec{v}\rVert^2 = \lVert\vec{u}\rVert^2\lVert\vec{v}\rVert^2 - \lVert\vec{u}\rVert^2\lVert\vec{v}\rVert^2\cos^2{\theta} = \lVert\vec{u}\rVert^2\lVert\vec{v}\rVert^2\sin^2{\theta}
+    \]
+    Therefore, $\lVert\vec{u} \times \vec{v}\rVert = \lVert\vec{u}\rVert\lVert\vec{v}\rVert\sin{\theta}$
+\end{corollary}
+\vspace{\baselineskip}
+\begin{corollary}[Area of a parallelogram]
+    Since $\lVert\vec{u} \times \vec{v}\rVert = \lVert\vec{u}\rVert\lVert\vec{v}\rVert\sin{\theta}$ if $\lVert\vec{u}\rVert\lVert\vec{v}\rVert > 0$ and $\lVert\vec{u} \times \vec{v}\rVert = 0$ otherwise, the magnitude of the cross product is equal to the area of a parallelogram formed by the two vectors (proof of the area of a parallelogram attached in Appendix~\ref{app:are}).
+\end{corollary}
+\vspace{\baselineskip}
 \begin{proposition}[Distributivity and Homogeneity]
     Let $\vec{a} = a_1\mathbf{e_1} + a_2\mathbf{e_2} + a_3\mathbf{e_3}$, $\vec{b} = b_1\mathbf{e_1} + b_2\mathbf{e_2} + b_3\mathbf{e_3}$, $\vec{c} = c_1\mathbf{e_1} + c_2\mathbf{e_2} + c_3\mathbf{e_3}$, $\vec{d} = \vec{a} + \vec{b}$, and $\vec{f} = \vec{c} \times \vec{d}$.
     \begin{proof}[Proof. Let us show that $\vec{f} = \vec{c} \times (\vec{a} + \vec{b}) = \vec{c} \times \vec{a} + \vec{c} + \vec{b}$ (distributivity)].
@@ -391,10 +393,50 @@ Well, let us construct this product in a Euclidean metric:
 
 \subsection{The Triple Scalar Product}
 
-This could easily go in as a corollary, but I would like to explore the geometric idea of the triple scalar product further. To start, let me define the triple scalar product, also know as the area of a parallelepiped (3-dimensional parallelogram). For any three vectors $\vec{u}, \vec{v}, \vec{w}$, $V_\text{ppd} = \lvert\vec{u} \cdot (\vec{v} \times \vec{w})\rvert$.
+This could easily be treated as a corollary, but I would like to explore the geometric interpretation of the triple scalar product further. To start, let me define the triple scalar product, also known as the volume of a parallelepiped (3-dimensional parallelogram). For any three vectors $\vec{u}, \vec{v}, \vec{w}$, $V_\text{ppd} = \lvert\vec{u} \cdot (\vec{v} \times \vec{w})\rvert$.
+
+Let us rewrite $\lvert\vec{u} \cdot (\vec{v} \times \vec{w})\rvert$ as $\lVert\vec{u}\rVert\lVert\vec{v} \times \vec{w}\rVert\cos{\theta}$ so that we can use the fact that the magnitude of the cross product of $\vec{v}$ and $\vec{w}$ is equal to the area of the parallelogram (the base of the parallelepiped) formed by them. This rewrite additionally allows $\vec{u}\cos{\theta}$ to satisfy the other property of $V = bh$: a perpendicular height. We can imagine $\vec{u}\cos{\theta}$ as the scalar component of $\text{proj}_{\vec{v} \times \vec{w}}\vec{u}$, where $\vec{v} \times \vec{w}$ is the vector perpendicular to the base; therefore, the triple scalar product matches the volume of a parallelepiped.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[x={(1cm,0cm)}, y={(0.4cm,0.35cm)}, z={(0cm,1cm)}, >=stealth, thick]
+        \coordinate (O)  at (0,0,0);
+        \coordinate (V)  at (3.6,0,0);
+        \coordinate (W)  at (0.5,3.6,0);
+        \coordinate (VW) at (4.1,3.6,0);
+        \coordinate (U)  at (1.8,0,3);
+        \coordinate (N)  at (0,0,4.6);
+        \coordinate (F)  at (0,0,3);
+
+        \begin{scope}[gray!60, thin]
+            \draw (V) -- (VW);
+            \draw (U) -- ($(U)+(V)$) -- ($(VW)+(U)$) -- ($(W)+(U)$) -- cycle;
+            \draw (V) -- ($(V)+(U)$);
+            \draw (VW) -- ($(VW)+(U)$);
+            \draw[dashed] (W) -- ($(W)+(U)$);
+        \end{scope}
+
+        \fill[blue!20, opacity=0.7] (O) -- (V) -- (VW) -- (W) -- cycle;
+        \draw[blue!60!black, thin] (W) -- (O) -- (V) -- (VW);
+        \draw[blue!60!black, thin, dashed] (VW) -- (W);
+
+        \draw[->] (O) -- (V) node[midway, below] {$\vec{v}$};
+        \draw[->] (O) -- (W) node[pos=0.55, below right] {$\vec{w}$};
+        \draw[->] (O) -- (N) node[above] {$\vec{v}\times\vec{w}$};
+        \draw[->] (O) -- (U) node[above left] {$\vec{u}$};
+
+        \draw[blue, very thick] (O) -- (F) node[midway, left] {$h$};
+        \draw[dashed, blue] (U) -- (F);
+        \draw[blue, thin] (F) ++(0.2,0,0) -- ++(0,0,-0.2) -- ++(-0.2,0,0);
+
+        \pic [draw, angle radius=1.2cm, angle eccentricity=1.3, "$\theta$"] {angle = U--O--N};
+    \end{tikzpicture}
+    \caption{The triple scalar product $\vec{u} \cdot (\vec{v} \times \vec{w})$. The shaded base has area $\lVert\vec{v} \times \vec{w}\rVert$, the height is $h = \lVert\vec{u}\rVert\cos{\theta}$, and the box has volume $\lVert\vec{v} \times \vec{w}\rVert h$.}
+\end{figure}
 
 \appendix
 \section{Auxilliary Proofs}
+
 \subsection{Law of Cosines Proof}\label{app:loc}
 \begin{proof}
     \leavevmode
@@ -483,6 +525,50 @@ This could easily go in as a corollary, but I would like to explore the geometri
         \item $x = b - a\cos{\gamma}$ (rearrangement)
         \item $c^2 = a^2 - b^2 + 2b(b - a\cos{\gamma})$ (substitution)
         \item $c^2 = a^2 + b^2 - 2ab\cos(\gamma)$ (cancellation)
+    \end{enumerate}
+\end{proof}
+
+\subsection{Dot Product Generalization}\label{app:dot}
+
+\begin{proof}
+    \leavevmode
+    \begin{enumerate}
+        \item 
+    \end{enumerate}
+\end{proof}
+
+\subsection{Area of a Parallelogram}\label{app:are}
+
+\begin{proof}
+    \leavevmode
+    \begin{enumerate}
+        \item Let us construct a parallelogram with sides $a$ and $b$ with a perpendicular height $h$:
+        \begin{figure}[H]
+            \centering
+            \begin{tikzpicture}
+                \coordinate (C) at (0,0);
+                \coordinate (A) at (1.5,3);
+                \coordinate (D) at (5.5,3);
+                \coordinate (B) at (4,0);
+
+                \filldraw[draw=black, fill=blue!20, thick] (C) -- (B) -- (D) -- (A) -- cycle;
+
+                \coordinate (H) at (A |- C);
+                \draw[dashed, thick, red, shorten <= 0.5pt] (A) -- node[left] {$h$} (H);
+                \pic[draw, thin, angle radius=0.25cm] {right angle = A--H--B};
+                \pic [draw, angle radius=0.75cm, "$\theta$"] {angle = B--C--A};
+
+                \path (C) -- node[left] {$a$} (A);
+                \path (C) -- node[below] {$b$} (B);
+
+                \node[below left] at (C) {C};
+                \node[above left] at (A) {A};
+                \node[below right] at (B) {B};
+                \node[above right] at (D) {D};
+            \end{tikzpicture}
+            \caption{Parallelogram ACBD with height $h$ and base $b$}
+        \end{figure}
+        \item We can observe, based on the trigonometric properties of $\sin{\theta}$, that $h = a\sin{\theta}$. Since the area of a parallelogram, $A$, is equal to $bh$, $A = ab\sin{\theta}$.
     \end{enumerate}
 \end{proof}
 

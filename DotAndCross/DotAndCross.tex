@@ -61,7 +61,7 @@ This is where we decide to define two multiplicative operations (these are mainl
 Let's think about it. Regarding direction, what useful information can be extracted from this? You may be thinking ``how much do the two vectors align'', and you'd be exactly right. The dot product is a way to represent how aligned vectors are in just a simple scalar.
 
 \begin{notebox}
-    From here onwards, I will be using $\mathbf{e_1}, \mathbf{e_2}, \mathbf{e_3}, \ldots, \mathbf{e_n}$ instead of $\hat{\imath}, \hat{\jmath}, \hat{k}, \ldots, \hat{z}$ for notating basis vectors.
+    From here onwards, I will be using $\mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3, \ldots, \mathbf{e}_n$ instead of $\hat{\imath}, \hat{\jmath}, \hat{k}, \ldots, \hat{z}$ for notating basis vectors.
 \end{notebox}
 
 Let us start with this: the dot product of any two vectors satisfies the following axioms~\cite{DotAxioms}
@@ -86,25 +86,25 @@ From this, we can define some additional properties~\cite{DotAxioms}:
 
 \subsection{Magnitude and Algebra}
 
-Now, you may be wondering why the dot product of a vector with itself equals the magnitude of the vector. Using these two definitions, let us construct the Euclidean metric using two vectors $\mathbf{\mathbf{e_1}}$ and $\mathbf{\mathbf{e_2}}$, orthogonal to each other (they automatically satisfy the properties of basis vectors), with magnitudes of 1 (to define a metric, we must presuppose stuff).
+Now, you may be wondering why the dot product of a vector with itself equals the magnitude of the vector. Using these two definitions, let us construct the Euclidean metric using two vectors $\mathbf{\mathbf{e}_1}$ and $\mathbf{\mathbf{e}_2}$, orthogonal to each other (they automatically satisfy the properties of basis vectors), with magnitudes of 1 (to define a metric, we must presuppose stuff).
 
-With this, let us define vectors $\vec{v} = a\mathbf{e_1} + b\mathbf{e_2}$. Let us now use the axioms and definitions provided to show that $\sqrt{\vec{v} \cdot \vec{v}} = \sqrt{a^2 + b^2} = \lVert\vec{v}\rVert$, where $\vec{v} = a\mathbf{e_1} + b\mathbf{e_2}$.
+With this, let us define vectors $\vec{v} = a\mathbf{e}_1 + b\mathbf{e}_2$. Let us now use the axioms and definitions provided to show that $\sqrt{\vec{v} \cdot \vec{v}} = \sqrt{a^2 + b^2} = \lVert\vec{v}\rVert$, where $\vec{v} = a\mathbf{e}_1 + b\mathbf{e}_2$.
 
 \begin{proof}
     \leavevmode
     \begin{enumerate}
-        \item Let $\vec{v} = a\mathbf{e_1} + b\mathbf{e_2}$, where $a, b \in \mathbb{R}$
-        \item $\vec{v} \cdot \vec{v} = (a\mathbf{e_1} + b\mathbf{e_2}) \cdot (a\mathbf{e_1} + b\mathbf{e_2}) = aa(\mathbf{e_1} \cdot \mathbf{e_1}) + ab(\mathbf{e_1} \cdot \mathbf{e_2}) + ba(\mathbf{e_2} \cdot \mathbf{e_1}) + bb(\mathbf{e_2} \cdot \mathbf{e_2})$ (distributivity and homogeneity)
-        \item $\mathbf{e_1} \cdot \mathbf{e_2} = \mathbf{e_2} \cdot \mathbf{e_1}$ (commutativity)
-        \item $\mathbf{e_1} \cdot \mathbf{e_2} = 0$ (orthogonality)
-        \item $\mathbf{e_1} \cdot \mathbf{e_1} = \mathbf{e_2} \cdot \mathbf{e_2} $ (by definition)
-        \item $aa(\mathbf{e_1} \cdot \mathbf{e_1}) + ab(\mathbf{e_1} \cdot \mathbf{e_2}) + ba(\mathbf{e_2} \cdot \mathbf{e_1}) + bb(\mathbf{e_2} \cdot \mathbf{e_2}) = aa + bb = a^2 + b^2$ (substitution)
+        \item Let $\vec{v} = a\mathbf{e}_1 + b\mathbf{e}_2$, where $a, b \in \mathbb{R}$
+        \item $\vec{v} \cdot \vec{v} = (a\mathbf{e}_1 + b\mathbf{e}_2) \cdot (a\mathbf{e}_1 + b\mathbf{e}_2) = aa(\mathbf{e}_1 \cdot \mathbf{e}_1) + ab(\mathbf{e}_1 \cdot \mathbf{e}_2) + ba(\mathbf{e}_2 \cdot \mathbf{e}_1) + bb(\mathbf{e}_2 \cdot \mathbf{e}_2)$ (distributivity and homogeneity)
+        \item $\mathbf{e}_1 \cdot \mathbf{e}_2 = \mathbf{e}_2 \cdot \mathbf{e}_1$ (commutativity)
+        \item $\mathbf{e}_1 \cdot \mathbf{e}_2 = 0$ (orthogonality)
+        \item $\mathbf{e}_1 \cdot \mathbf{e}_1 = \mathbf{e}_2 \cdot \mathbf{e}_2 $ (by definition)
+        \item $aa(\mathbf{e}_1 \cdot \mathbf{e}_1) + ab(\mathbf{e}_1 \cdot \mathbf{e}_2) + ba(\mathbf{e}_2 \cdot \mathbf{e}_1) + bb(\mathbf{e}_2 \cdot \mathbf{e}_2) = aa + bb = a^2 + b^2$ (substitution)
         \item $\lVert\vec{v}\rVert = \sqrt{\vec{v} \cdot \vec{v}} = \sqrt{a^2 + b^2}$ (substitution)
     \end{enumerate}
 \end{proof}
 
 \begin{corollary}[Generalization to Euclidean Metric]
-    Using the properties of the orthonormal basis vectors $\mathbf{e_1}$ and $\mathbf{e_2}$ demonstrated above, the dot product of any two vectors $\vec{u} = a\mathbf{e_1} + b\mathbf{e_2}$ and $\vec{v} = c\mathbf{e_1} + d\mathbf{e_2}$ generalizes to:
+    Using the properties of the orthonormal basis vectors $\mathbf{e}_1$ and $\mathbf{e}_2$ demonstrated above, the dot product of any two vectors $\vec{u} = a\mathbf{e}_1 + b\mathbf{e}_2$ and $\vec{v} = c\mathbf{e}_1 + d\mathbf{e}_2$ generalizes to:
     \[
         \vec{u} \cdot \vec{v} = ac + bd
     \]
@@ -214,19 +214,12 @@ Let's see what we can do to get $\vec{u}_\parallel$ (the ``projection'' of $\vec
 \vspace{\baselineskip}
 
 \begin{definition}[Parallel Vectors]
-    $\vec{v} \parallel \vec{u} \iff \cos(\theta) = \pm 1$, where $\theta$ is the angle between $\vec{u}$ and $\vec{v}$ (from geometry). 
+    $\vec{u} \parallel \vec{v} \iff \vec{u} = c\vec{v}, c \in \mathbb{R}$
 \end{definition}
 
-\begin{lemma}[A Vector is Parallel with Its Span]
+\begin{proposition}
+    $\cos{\theta} = \frac{\vec{u} \cdot \vec{v}}{\lVert\vec{u}\rVert \lVert{\vec{v}}\rVert} = \pm 1 \implies \vec{u} = c\vec{v}, c \in \mathbb{R} \setminus \{0\} \quad u, v \neq \vec{0}$
     \begin{proof}
-        Let us assume $\vec{u}$ and $\vec{v}$ $\neq \vec{0}$
-        $\Rightarrow \exists c \in \mathbb{R} \setminus \{0\} \mid \vec{u} = c\vec{v} \implies \cos{\theta} = \frac{\vec{u} \cdot \vec{v}}{\lVert\vec{u}\rVert \lVert{\vec{v}}\rVert} = \pm 1$.
-        \[
-            \cos{\theta} = \frac{\vec{v} \cdot c\vec{v}}{\lVert\vec{v}\rVert \lVert{c\vec{v}}\rVert} = \frac{c(\vec{v} \cdot \vec{v})}{\lvert c \rvert(\lVert\vec{v}\rVert \lVert{\vec{v}}\rVert)} = \sgn{c}\frac{\lVert\vec{v}\rVert^2}{\lVert\vec{v}\rVert^2} = \sgn{c}
-        \]
-        where $\lVert c\vec{v}\rVert=\lvert c\rvert\lVert\vec{v}\rVert$ follows from homogeneity of the dot product in each slot.
-
-        $\Leftarrow \cos{\theta} = \frac{\vec{u} \cdot \vec{v}}{\lVert\vec{u}\rVert \lVert{\vec{v}}\rVert} = \pm 1 \implies \vec{u} = c\vec{v}, c \in \mathbb{R} \setminus \{0\}$.
         \[
             \begin{gathered}
                 \hat{u} = \frac{\vec{u}}{\lVert\vec{u}\rVert}, \hat{v} = \frac{\vec{v}}{\lVert\vec{v}\rVert} \\
@@ -243,19 +236,24 @@ Let's see what we can do to get $\vec{u}_\parallel$ (the ``projection'' of $\vec
             \end{gathered}
         \]
     \end{proof}
-\end{lemma}
+\end{proposition}
 
-By the previous lemma, we can construct the projection of vector $\vec{u}$ onto $\vec{v}$, $\text{proj}_{\vec{v}}\vec{u}$.
+By the previous proposition, we can construct the projection of vector $\vec{u}$ onto $\vec{v}$, $\text{proj}_{\vec{v}}\vec{u}$.
+
 \begin{proof}
     \leavevmode
     \begin{enumerate}
-        \item $\vec{u} \cdot \vec{v} = 0 \implies \vec{u} = \vec{u}_\perp$ (orthogonality)
-        \item $\vec{u} \cdot \vec{v} \neq 0 \implies \vec{u} = \vec{u}_\parallel + \vec{u}_\perp$, where $\vec{u}_\parallel \neq \vec{0}$ (standard case)
-        \item $\vec{u}_\parallel \neq \vec{0} \implies \vec{u}_\parallel = c\vec{v}$ (previous lemma)
-        \item $\vec{u} = c\vec{v} + \vec{u}_\perp$ (substitution)
+        \item $\vec{u} = \vec{u}_\parallel + \vec{u}_\perp = c\vec{v} + \vec{u}_\perp$ (substitution of parallelism)
         \item $\vec{u} \cdot \vec{v} = c\vec{v} \cdot \vec{v} + \vec{u}_\perp \cdot \vec{v} = c(\vec{v} \cdot \vec{v})$ (orthogonality and homogeneity)
-        \item $\vec{u} \cdot \vec{v} = c\lVert\vec{v}\rVert^2$ (by definition)
-        \item $c = \frac{\vec{u} \cdot \vec{v}}{\lVert\vec{v}\rVert^2}$ (rearrangement)
+        \item $\vec{u} \cdot \vec{v} = c\lVert\vec{v}\rVert^2$ (by definition of magnitude)
+        \item $c = \begin{cases}
+            \frac{\vec{u} \cdot \vec{v}}{\lVert\vec{v}\rVert^2} & \text{if } \vec{v} \neq \vec{0} \quad \text{(rearrangement)} \\
+            0 & \text{if } \vec{v} = \vec{0} \quad
+            \begin{tabular}[t]{@{}l}
+                \text{(any $c$ works since $c\vec{0} = \vec{0}$; set $c = 0$} \\ 
+                \text{since the only multiple of $\vec 0$ is $\vec 0$, so $\vec u_\parallel=\vec 0$ regardless)} 
+            \end{tabular}
+        \end{cases}$
         \item $\vec{u}_\parallel = \frac{\vec{u} \cdot \vec{v}}{\lVert\vec{v}\rVert^2}\vec{v}$
     \end{enumerate}
 \end{proof}
@@ -268,19 +266,19 @@ By the previous lemma, we can construct the projection of vector $\vec{u}$ onto 
 \end{corollary}
 
 \begin{definition}[Scalar and Vector Components]
-    Let $V$ be an $n$-dimensional vector space over a field $F$, and let $\mathcal{B} = \{\mathbf{e}_1, \mathbf{e}_2, \ldots, \mathbf{e}_n\}$ be an ordered basis for $V$. The vector component relative to an axis is the projection of the vector onto the basis vector of that axis, $\vec{v}_i = \text{proj}_\mathbf{e_i}\vec{v} = \frac{\vec{v} \cdot \mathbf{e_i}}{\lVert\mathbf{e_i}\rVert^2} = c_i\mathbf{e_i}$, and the scalar component is simply $c_i$, $\forall i \in \{1, 2, \ldots, n\}$.
+    Let $V$ be an $n$-dimensional vector space over a field $F$, and let $\mathbf{B} = \{\mathbf{e}_1, \mathbf{e}_2, \ldots, \mathbf{e}_n\}$ be an ordered basis for $V$. The vector component relative to an axis is the projection of the vector onto the basis vector of that axis, $\vec{v}_i = \text{proj}_{\mathbf{e}_i}\vec{v} = \frac{\vec{v} \cdot \mathbf{e}_i}{\lVert\mathbf{e}_i\rVert^2} = c_i\mathbf{e}_i$, and the scalar component is simply $c_i$, $\forall i \in \{1, 2, \ldots, n\}$.
 \end{definition}
-\bigskip
+\vspace{\baselineskip}
 \begin{corollary}[Direction Cosines]
     If we're only given a set of angles, $\theta_1, \theta_2, \ldots, \theta_n$, and a magnitude $F$ for a vector $\vec{F}$ in a Euclidean metric (common in physics problems), we can calculate each vector component using:
     \[
-        \vec{F}_i = \text{proj}_\mathbf{e_i}\vec{F} = \vec{F} \cdot \mathbf{e_i} = F\cos{\theta_i}\mathbf{e_i} \quad \forall i \in \{1, 2, \ldots, n\}
+        \vec{F}_i = \text{proj}_{\mathbf{e}_i}\vec{F} = \vec{F} \cdot \mathbf{e}_i = F\cos{\theta_i}\mathbf{e}_i \quad \forall i \in \{1, 2, \ldots, n\}
     \]
 \end{corollary}
 
 \subsection{Generalization}
 
-We can easily generalize the dot product to higher dimensions, since any two vectors can span at most a 2D plane. For an $n$-dimensional Euclidean metric, where $\vec{u} = \sum u_i \mathbf{e_i}$ and $\vec{v} = \sum v_i \mathbf{e_i}$ (or explicitly, $\vec{u} = u_1\mathbf{e_1} + \cdots + {u_n}{\mathbf{e_n}}$ and $\vec{v} = v_1\mathbf{e_1} + \cdots + {v_n}{\mathbf{e_n}}$), 
+We can easily generalize the dot product to higher dimensions, since any two vectors can span at most a 2D plane. For an $n$-dimensional Euclidean metric, where $\vec{u} = \sum u_i \mathbf{e}_i$ and $\vec{v} = \sum v_i \mathbf{e}_i$ (or explicitly, $\vec{u} = u_1\mathbf{e}_1 + \cdots + {u_n}{\mathbf{e}_n}$ and $\vec{v} = v_1\mathbf{e}_1 + \cdots + {v_n}{\mathbf{e}_n}$), 
 the dot product is defined as:
 \[
     \vec{u} \cdot \vec{v} = \sum_{i = 1}^{n} u_i v_i = \lVert\vec{u}\rVert \lVert\vec{v}\rVert \cos{\theta} \quad \text{(proof in Appendix~\ref{app:dot})}
@@ -295,16 +293,16 @@ Well, let us construct this product in a Euclidean metric:
 \begin{proof}
     \leavevmode
     \begin{enumerate}
-        \item First, let $\vec{w} = \vec{u} \times \vec{v} = w_1\mathbf{e_1} + w_2\mathbf{e_2} + w_3\mathbf{e_3}$ be a vector orthogonal to $\vec{u} = u_1\mathbf{e_1} + u_2\mathbf{e_2} + u_3\mathbf{e_3}$ and $\vec{v} = v_1\mathbf{e_1} + v_2\mathbf{e_2} + v_3\mathbf{e_3}$; therefore, $\vec{w} \cdot \vec{u} = \vec{w} \cdot \vec{v} = 0$.
+        \item First, let $\vec{w} = \vec{u} \times \vec{v} = w_1\mathbf{e}_1 + w_2\mathbf{e}_2 + w_3\mathbf{e}_3$ be a vector orthogonal to $\vec{u} = u_1\mathbf{e}_1 + u_2\mathbf{e}_2 + u_3\mathbf{e}_3$ and $\vec{v} = v_1\mathbf{e}_1 + v_2\mathbf{e}_2 + v_3\mathbf{e}_3$; therefore, $\vec{w} \cdot \vec{u} = \vec{w} \cdot \vec{v} = 0$.
         \item Next, establish the additional property this product needs, the \href{https://en.wikipedia.org/wiki/Right-hand_rule}{right-hand rule}:
         \[
             \begin{gathered}
-                \mathbf{e_1} \times \mathbf{e_2} = \mathbf{e_3}\\
-                \mathbf{e_2} \times \mathbf{e_1} = -\mathbf{e_3}\\
-                \mathbf{e_3} \times \mathbf{e_1} = \mathbf{e_2}\\
-                \mathbf{e_1} \times \mathbf{e_3} = -\mathbf{e_2}\\
-                \mathbf{e_2} \times \mathbf{e_3} = \mathbf{e_1}\\
-                \mathbf{e_3} \times \mathbf{e_2} = -\mathbf{e_1}
+                \mathbf{e}_1 \times \mathbf{e}_2 = \mathbf{e}_3\\
+                \mathbf{e}_2 \times \mathbf{e}_1 = -\mathbf{e}_3\\
+                \mathbf{e}_3 \times \mathbf{e}_1 = \mathbf{e}_2\\
+                \mathbf{e}_1 \times \mathbf{e}_3 = -\mathbf{e}_2\\
+                \mathbf{e}_2 \times \mathbf{e}_3 = \mathbf{e}_1\\
+                \mathbf{e}_3 \times \mathbf{e}_2 = -\mathbf{e}_1
             \end{gathered}
         \]
         \item $\vec{w} \cdot \vec{u} = w_1u_1 + w_2u_2 + w_3u_3$ and $\vec{w} \cdot \vec{v} = w_1v_1 + w_2v_2 + w_3v_3$ (expansion)
@@ -315,15 +313,17 @@ Well, let us construct this product in a Euclidean metric:
         \item $w_2 = k(u_1v_3 - u_3v_1)$ and $w_3 = k(u_2v_1 - u_1v_2)$ (rearrangement)
         \item $u_1w_1 + u_2[k(u_1v_3 - u_3v_1)] + u_3[k(u_2v_1 - u_1v_2)] = u_1w_1 + k(u_1u_2v_3 - u_3u_2v_1 + u_3u_2v_1 - u_1u_3v_2) = u_1w_1 + k(u_1u_2v_3 - u_1u_3v_2) = 0$ (substitution)
         \item $w_1 =  -k(u_2v_3 - u_3v_2) = k(u_3v_2 - u_2v_3)$ (division)
-        \item $\vec{w} = \vec{u} \times \vec{v} = k(u_3v_2 - u_2v_3)\mathbf{e_1} + k(u_1v_3 - u_3v_1)\mathbf{e_2} + k(u_2v_1 - u_1v_2)\mathbf{e_3}$
-        \item Test $\mathbf{e_1} \times \mathbf{e_2} = \mathbf{e_3}$
+        \item $\vec{w} = \vec{u} \times \vec{v} = k(u_3v_2 - u_2v_3)\mathbf{e}_1 + k(u_1v_3 - u_3v_1)\mathbf{e}_2 + k(u_2v_1 - u_1v_2)\mathbf{e}_3$
+        \item Test $\mathbf{e}_1 \times \mathbf{e}_2 = \mathbf{e}_3$
         \begin{enumerate}
-            \item $\mathbf{e_1} \times \mathbf{e_2} = k(0)\mathbf{e_1} + k(0)\mathbf{e_2} + k(-1)\mathbf{e_3} = -k\mathbf{e_3}$ (substitution)
+            \item $\mathbf{e}_1 \times \mathbf{e}_2 = k(0)\mathbf{e}_1 + k(0)\mathbf{e}_2 + k(-1)\mathbf{e}_3 = -k\mathbf{e}_3$ (substitution)
             \item $-k = 1$, so $k = -1$
         \end{enumerate}
-        \item $\vec{w} = \vec{u} \times \vec{v} = - (u_3v_2 - u_2v_3)\mathbf{e_1} + - (u_1v_3 - u_3v_1)\mathbf{e_2} + -(u_2v_1 - u_1v_2)\mathbf{e_3} = (u_2v_3 - u_3v_2)\mathbf{e_1} + (u_3v_1 - u_1v_3)\mathbf{e_2} + (u_1v_2 - u_2v_1)\mathbf{e_3}$
+        \item $\vec{w} = \vec{u} \times \vec{v} = - (u_3v_2 - u_2v_3)\mathbf{e}_1 - (u_1v_3 - u_3v_1)\mathbf{e}_2 -(u_2v_1 - u_1v_2)\mathbf{e}_3 = (u_2v_3 - u_3v_2)\mathbf{e}_1 + (u_3v_1 - u_1v_3)\mathbf{e}_2 + (u_1v_2 - u_2v_1)\mathbf{e}_3$
     \end{enumerate}
 \end{proof}
+
+\subsection{Propositions and Corollaries}
 
 \begin{proposition}[Relation to the Dot Product]
     Let us try to prove $\lVert\vec{u} \times \vec{v}\rVert^2 = \lVert\vec{u}\rVert^2\lVert\vec{v}\rVert^2 - \vec{u} \cdot \vec{v}$ (Lagrange's identity) by assuming it's true and showing that the LHS and RHS are equivalent.
@@ -351,19 +351,19 @@ Well, let us construct this product in a Euclidean metric:
 \end{corollary}
 \vspace{\baselineskip}
 \begin{proposition}[Distributivity and Homogeneity]
-    Let $\vec{a} = a_1\mathbf{e_1} + a_2\mathbf{e_2} + a_3\mathbf{e_3}$, $\vec{b} = b_1\mathbf{e_1} + b_2\mathbf{e_2} + b_3\mathbf{e_3}$, $\vec{c} = c_1\mathbf{e_1} + c_2\mathbf{e_2} + c_3\mathbf{e_3}$, $\vec{d} = \vec{a} + \vec{b}$, and $\vec{f} = \vec{c} \times \vec{d}$.
+    Let $\vec{a} = a_1\mathbf{e}_1 + a_2\mathbf{e}_2 + a_3\mathbf{e}_3$, $\vec{b} = b_1\mathbf{e}_1 + b_2\mathbf{e}_2 + b_3\mathbf{e}_3$, $\vec{c} = c_1\mathbf{e}_1 + c_2\mathbf{e}_2 + c_3\mathbf{e}_3$, $\vec{d} = \vec{a} + \vec{b}$, and $\vec{f} = \vec{c} \times \vec{d}$.
     \begin{proof}[Proof. Let us show that $\vec{f} = \vec{c} \times (\vec{a} + \vec{b}) = \vec{c} \times \vec{a} + \vec{c} + \vec{b}$ (distributivity)].
         \leavevmode
         \begin{enumerate}
             \item Let us start with $\vec{f} = \vec{c} \times \vec{d}$:
             \begin{enumerate}
-                \item $\vec{d} =  (a_1 + b_1)\mathbf{e_1} + (a_2 + b_2)\mathbf{e_2} + (a_3 + b_3)\mathbf{e_3}$
-                \item $\vec{f} = [(a_3 + b_3)c_2 - (a_2 + b_2)c_3]\mathbf{e_1} + [(a_1 + b_1)c_3 - (a_3 + b_3)c_1]\mathbf{e_2} + [(a_2 + b_2)c_1 - (a_1 + b_1)c_2]\mathbf{e_3}$
+                \item $\vec{d} =  (a_1 + b_1)\mathbf{e}_1 + (a_2 + b_2)\mathbf{e}_2 + (a_3 + b_3)\mathbf{e}_3$
+                \item $\vec{f} = [(a_3 + b_3)c_2 - (a_2 + b_2)c_3]\mathbf{e}_1 + [(a_1 + b_1)c_3 - (a_3 + b_3)c_1]\mathbf{e}_2 + [(a_2 + b_2)c_1 - (a_1 + b_1)c_2]\mathbf{e}_3$
             \end{enumerate}
             \item Let us assume that $\vec{f} = \vec{c} \times \vec{a} + \vec{c} \times \vec{b}$ and show that is equivalent to the previous product:
             \begin{enumerate}
-                \item $\vec{c} \times \vec{a} = (c_2a_3 - c_3a_2)\mathbf{e_1} + (c_3a_1 - c_1a_3)\mathbf{e_2} + (c_1a_2 - c_2a_1)\mathbf{e_3}$ and $\vec{c} \times \vec{b} = (c_2b_3 - c_3b_2)\mathbf{e_1} + (c_3b_1 - c_1b_3)\mathbf{e_2} + (c_1b_2 - c_2b_1)\mathbf{e_3}$
-                \item $\vec{f} = \vec{c} \times {a} + \vec{c} \times \vec{b} = (c_2a_3 - c_3a_2)\mathbf{e_1} + (c_3a_1 - c_1a_3)\mathbf{e_2} + (c_1a_2 - c_2a_1)\mathbf{e_3} + (c_2b_3 - c_3b_2)\mathbf{e_1} + (c_3b_1 - c_1b_3)\mathbf{e_2} + (c_1b_2 - c_2b_1)\mathbf{e_3} = (c_2a_3 + c_2b_3 - c_3a_2 - c_3b_2)\mathbf{e_1} + (c_3a_1 + c_3b_1 - c_1a_3 - c_1b_3)\mathbf{e_2} + (c_1a_2 + c_1b_2- c_2a_1 - c_2b_1)\mathbf{e_3} = [(a_3 + b_3)c_2 - (a_2 + b_2)c_3]\mathbf{e_1} + [(a_1 + b_1)c_3 - (a_3 + b_3)c_1]\mathbf{e_2} + [(a_2 + b_2)c_1 - (a_1 + b_1)c_2]\mathbf{e_3}$
+                \item $\vec{c} \times \vec{a} = (c_2a_3 - c_3a_2)\mathbf{e}_1 + (c_3a_1 - c_1a_3)\mathbf{e}_2 + (c_1a_2 - c_2a_1)\mathbf{e}_3$ and $\vec{c} \times \vec{b} = (c_2b_3 - c_3b_2)\mathbf{e}_1 + (c_3b_1 - c_1b_3)\mathbf{e}_2 + (c_1b_2 - c_2b_1)\mathbf{e}_3$
+                \item $\vec{f} = \vec{c} \times {a} + \vec{c} \times \vec{b} = (c_2a_3 - c_3a_2)\mathbf{e}_1 + (c_3a_1 - c_1a_3)\mathbf{e}_2 + (c_1a_2 - c_2a_1)\mathbf{e}_3 + (c_2b_3 - c_3b_2)\mathbf{e}_1 + (c_3b_1 - c_1b_3)\mathbf{e}_2 + (c_1b_2 - c_2b_1)\mathbf{e}_3 = (c_2a_3 + c_2b_3 - c_3a_2 - c_3b_2)\mathbf{e}_1 + (c_3a_1 + c_3b_1 - c_1a_3 - c_1b_3)\mathbf{e}_2 + (c_1a_2 + c_1b_2- c_2a_1 - c_2b_1)\mathbf{e}_3 = [(a_3 + b_3)c_2 - (a_2 + b_2)c_3]\mathbf{e}_1 + [(a_1 + b_1)c_3 - (a_3 + b_3)c_1]\mathbf{e}_2 + [(a_2 + b_2)c_1 - (a_1 + b_1)c_2]\mathbf{e}_3$
             \end{enumerate}
         \end{enumerate}
     \end{proof}
@@ -371,14 +371,8 @@ Well, let us construct this product in a Euclidean metric:
     \begin{proof}[Proof. Let us now show that $\vec{c} \times k\vec{a} = k(\vec{c} \times \vec{a})$]
         \leavevmode
         \begin{enumerate}
-            \item Let us start with $\vec{c} \times k\vec{a}$:
-            \begin{enumerate}
-                \item $\vec{c} \times k\vec{a} = (kc_2a_3 - kc_3a_2)\mathbf{e_1} + (kc_3a_1 - kc_1a_3)\mathbf{e_2} + (kc_1a_2 - kc_2a_1)\mathbf{e_3} = k[(c_2a_3 - c_3a_2)\mathbf{e_1} + (c_3a_1 - c_1a_3)\mathbf{e_2} + (c_1a_2 - c_2a_1)\mathbf{e_3}]$
-            \end{enumerate}
-            \item Let us assume that $\vec{c} \times k\vec{a} = k(\vec{c} \times \vec{a})$ and show that is equivalent to the previous product:
-            \begin{enumerate}
-                \item $k(\vec{c} \times \vec{a}) = k[(c_2a_3 - c_3a_2)\mathbf{e_1} + (c_3a_1 - c_1a_3)\mathbf{e_2} + (c_1a_2 - c_2a_1)\mathbf{e_3}]$
-            \end{enumerate}
+            \item Let us start with $\vec{c} \times k\vec{a}$: $\vec{c} \times k\vec{a} = (kc_2a_3 - kc_3a_2)\mathbf{e}_1 + (kc_3a_1 - kc_1a_3)\mathbf{e}_2 + (kc_1a_2 - kc_2a_1)\mathbf{e}_3 = k[(c_2a_3 - c_3a_2)\mathbf{e}_1 + (c_3a_1 - c_1a_3)\mathbf{e}_2 + (c_1a_2 - c_2a_1)\mathbf{e}_3]$
+            \item Let us assume that $\vec{c} \times k\vec{a} = k(\vec{c} \times \vec{a})$ and show that is equivalent to the previous product: $k(\vec{c} \times \vec{a}) = k[(c_2a_3 - c_3a_2)\mathbf{e}_1 + (c_3a_1 - c_1a_3)\mathbf{e}_2 + (c_1a_2 - c_2a_1)\mathbf{e}_3]$
         \end{enumerate}
     \end{proof}
 \end{proposition}
@@ -434,6 +428,7 @@ Let us rewrite $\lvert\vec{u} \cdot (\vec{v} \times \vec{w})\rvert$ as $\lVert\v
     \caption{The triple scalar product $\vec{u} \cdot (\vec{v} \times \vec{w})$. The shaded base has area $\lVert\vec{v} \times \vec{w}\rVert$, the height is $h = \lVert\vec{u}\rVert\cos{\theta}$, and the box has volume $\lVert\vec{v} \times \vec{w}\rVert h$.}
 \end{figure}
 
+\newpage
 \appendix
 \section{Auxilliary Proofs}
 
@@ -530,10 +525,47 @@ Let us rewrite $\lvert\vec{u} \cdot (\vec{v} \times \vec{w})\rvert$ as $\lVert\v
 
 \subsection{Dot Product Generalization}\label{app:dot}
 
-\begin{proof}
+\begin{proof}[Proof. Algebraic Definition]
+    Since the dot product is distributive, $\vec{u} \cdot \vec{v} = \sum_{i = 1}^{n} u_i\mathbf{e}_i \cdot \sum_{j = 1}^{n} v_j\mathbf{e}_j \\ = \sum_{i = 1}^{n} \sum_{j = 1}^{n} ({u_i}{v_j})(\mathbf{e}_i \cdot \mathbf{e}_j)$. Since $\mathbf{e}_i \cdot \mathbf{e}_j  = 1$ when $i = j$ and $\mathbf{e}_i \cdot \mathbf{e}_j = 0$ otherwise, the previous sum simplifies down to $\sum_{i = 1}^{n} {u_i}{v_i}$.
+\end{proof}
+
+\begin{proof}[Proof. Geometric Definition]
     \leavevmode
     \begin{enumerate}
-        \item 
+        \item Let us consider two cases:
+        \begin{enumerate}
+            \item $\vec{u}$ and $\vec{v}$ are linearly independent ($a_1\vec{u} + a_2\vec{v} = \vec{0} \iff a_1 = a_2 = 0$)
+            \item $\vec{u}$ and $\vec{v}$ are linearly dependent, so $\vec{u} = c\vec{v}$ or $\vec{u} = \vec{0}$ or $\vec{v} = \vec{0}$ and two vectors only span $\mathbb{R}$ or below.
+        \end{enumerate}
+        \item Continuing with case 1, let $\mathbf{W} = \text{span}\{\vec{u}, \vec{v}\} = \{a_1\vec{u} + a_2\vec{v} \mid a_1, a_2 \in \mathbb{R}\}$. By this construction, the two vectors automatically span $\mathbf{W}$ and are therefore a valid basis of $\mathbf{W}$, so all we need to do is prove that $\mathbf{W}$ is a 2D subspace of $\mathbb{R}^n$.
+        \item Let us show that $\mathbf{W}$ is a valid vector space:
+        \begin{enumerate}
+            \item Let $\vec{x} = x_1\vec{u} + x_2\vec{v}$, $\vec{y} = y_1\vec{u} + y_2\vec{v}$, and $\vec{z} = z_1\vec{u} + z_2\vec{v}$
+            \item $\vec{x} + \vec{y} = (x_1 + y_1)\vec{u} + (x_2 + y_2)\vec{v} = \vec{y} + \vec{x} = (y_1 + x_1)\vec{u} + (y_2 + x_2)\vec{v}$
+            \item $\vec{z} + (\vec{x} + \vec{y}) = z_1\vec{u} + (x_1 + y_1)\vec{u} + z_2\vec{v} + (x_2 + y_2)\vec{v} = (\vec{z} + \vec{x}) + \vec{y} = (z_1 + x_1)\vec{u} + y_1\vec{u} + (z_2 + x_2)\vec{v} + y_1\vec{v} = (x_1 + y_1 + z_1)\vec{u} + (x_2 + y_2 + z_2)\vec{v}$
+            \item $\vec{0} + \vec{x} = (0 + x_1)\vec{u} + (0 + x_2)\vec{v} = \vec{x}$
+            \item $\vec{x} + -\vec{x} = (x_1 - x_1)\vec{u} + (x_2 - x_2)\vec{v} = \vec{0}$
+            \item $1\vec{x} = 1x_1\vec{u} + 1x_2\vec{v} = \vec{x}$
+            \item $\lambda(\mu\vec{x}) = \lambda[(\mu x_1)\vec{u} + (\mu x_2)\vec{v}] = \mu(\lambda\vec{x}) = \mu[(\lambda x_1)\vec{u} + (\lambda x_2)\vec{v}] = \lambda\mu x_1\vec{u} + \lambda\mu x_2\vec{v}$
+            \item $\lambda(\vec{x} + \vec{y}) = \lambda(x_1 + y_1)\vec{u} + \lambda(x_2 + y_2)\vec{v} = \lambda\vec{x} + \lambda\vec{y} = \lambda(x_1\vec{u} + x_2 \vec{v}) + \lambda(y_1\vec{u} + y_2\vec{v})$
+            \item $(\lambda + \mu)\vec{x} = (\lambda + \mu)x_1\vec{u} + (\lambda + \mu)x_2\vec{v} = \lambda\vec{x} + \mu\vec{x} = \lambda x_1\vec{u} + \lambda x_2\vec{v} + \mu x_1\vec{u} + \mu x_2\vec{v}$
+        \end{enumerate}
+        \item Since there are 2 linearly independent vectors in $\mathbf{W}$ that span the space and $\mathbf{W}$ satisfies the axioms of a vector space, it forms a 2D subspace.
+        \item Let us now show that the Law of Cosines works in $\mathbf{W}$.
+        \begin{enumerate}
+            \item Let $\hat{u} = \frac{\vec{u}}{\lVert\vec{u}\rVert}$ and $\hat{v}_\perp = \frac{\vec{v}_\perp}{\lVert\vec{v}_\perp\rVert} = \frac{\vec{v} - \text{proj}_{\vec{u}}\vec{v}}{\lVert\vec{v} - \text{proj}_{\vec{u}}\vec{v}\rVert} = \frac{\vec{v} - \frac{\vec{u} \cdot \vec{v}}{\lVert\vec{u}\rVert^2}\vec{u}}{\lVert\vec{v} - \frac{\vec{u} \cdot \vec{v}}{\lVert\vec{u}\rVert^2}\vec{u}\rVert}$
+            \item Let us prove that $\vec{u}$ and $\vec{v}_\perp$ are linearly independent and have the same span as $\vec{u}$ and $\vec{v}$ before we prooceed (the unit version has the same properties):
+            \begin{enumerate}
+                \item $a_1\vec{u} + a_2\vec{v}_\perp = (a_1 - a_2\frac{\vec{u} \cdot \vec{v}}{\lVert\vec{u}\rVert^2})\vec{u} + a_2\vec{v} = (a_1 - a_2k)\vec{u} + a_2\vec{v} = \vec{0}$
+                \item $a_1\vec{u} + a_2\vec{v} = \vec{0} \iff a_1 = a_2 = 0$, so $a_2k = 0$ and therefore $\vec{u}$ and $\vec{v}_\perp$ are linearly independent
+                \item Let us show that a vector in one span can be written as a combination of bases in another: \\
+                $\subseteq: a_1\vec{u} + a_2\vec{v}_\perp = (a_1 - a_2\frac{\vec{u} \cdot \vec{v}}{\lVert\vec{u}\rVert^2})\vec{u} + a_2\vec{v}$\\
+                $\supseteq: b_1\vec{u} + b_2\vec{v} = (b_1 + b_2\frac{\vec{u} \cdot \vec{v}}{\lVert\vec{u}\rVert^2})\vec{u} + b_2\vec{v}_\perp$
+            \end{enumerate}
+            \item Based on these properties, a vector in $\mathbf{W}$ can be translated to one in $\mathbf{K} = \text{span}\{\hat{u}, \hat{v}_\perp\} = \{b_1\hat{u} + b_2\hat{v}_\perp \mid b_1, b_2 \in \mathbb{R}\}$.
+            \item $\vec{u}\cdot\vec{v}_\perp=\vec{u}\cdot\vec{v}-k\lVert\vec{u}\rVert^2=0$, so $\hat{u}\cdot\hat{v}_\perp=0$, and $\hat{u}\cdot\hat{u}=\hat{v}_\perp\cdot\hat{v}_\perp=1$ (homogeneity)
+            \item Since $\mathbf{W}$ can be translated into $\mathbf{K}$, a 2-dimensional subspace of the Euclidean space $\mathbb{R}^n$ with orthonormal basis vectors, it forms a Euclidean plane, and the Law of Cosines applies immediately.
+        \end{enumerate}
     \end{enumerate}
 \end{proof}
 
@@ -572,6 +604,7 @@ Let us rewrite $\lvert\vec{u} \cdot (\vec{v} \times \vec{w})\rvert$ as $\lVert\v
     \end{enumerate}
 \end{proof}
 
+\newpage
 \printbibliography{}
 
 \end{document}

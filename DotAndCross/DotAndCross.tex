@@ -346,13 +346,17 @@ Well, let us construct this product in a Euclidean metric:
     Therefore, $\lVert\vec{u} \times \vec{v}\rVert = \lVert\vec{u}\rVert\lVert\vec{v}\rVert\sin{\theta}$
 \end{corollary}
 \vspace{\baselineskip}
-\begin{corollary}[Area of a parallelogram]
+\begin{corollary}[Area of a Parallelogram]
     Since $\lVert\vec{u} \times \vec{v}\rVert = \lVert\vec{u}\rVert\lVert\vec{v}\rVert\sin{\theta}$ if $\lVert\vec{u}\rVert\lVert\vec{v}\rVert > 0$ and $\lVert\vec{u} \times \vec{v}\rVert = 0$ otherwise, the magnitude of the cross product is equal to the area of a parallelogram formed by the two vectors (proof of the area of a parallelogram attached in Appendix~\ref{app:are}).
+\end{corollary}
+\vspace{\baselineskip}
+\begin{corollary}[Rejection of a Vector]
+    Based on the idea that $\lVert\vec{u} \times \vec{v}\rVert = \lVert\vec{u}\rVert\lVert\vec{v}\rVert\sin{\theta}$, we can say that it represents the perpendicular component (rejection) of one vector onto another by using basic geometry ($\lVert\vec{u}\rVert\sin{\theta}$).
 \end{corollary}
 \vspace{\baselineskip}
 \begin{proposition}[Distributivity and Homogeneity]
     Let $\vec{a} = a_1\mathbf{e}_1 + a_2\mathbf{e}_2 + a_3\mathbf{e}_3$, $\vec{b} = b_1\mathbf{e}_1 + b_2\mathbf{e}_2 + b_3\mathbf{e}_3$, $\vec{c} = c_1\mathbf{e}_1 + c_2\mathbf{e}_2 + c_3\mathbf{e}_3$, $\vec{d} = \vec{a} + \vec{b}$, and $\vec{f} = \vec{c} \times \vec{d}$.
-    \begin{proof}[Proof. Let us show that $\vec{f} = \vec{c} \times (\vec{a} + \vec{b}) = \vec{c} \times \vec{a} + \vec{c} + \vec{b}$ (distributivity)].
+    \begin{proof}[Proof. Let us show that $\vec{f} = \vec{c} \times (\vec{a} + \vec{b}) = \vec{c} \times \vec{a} + \vec{c} \times \vec{b}$ (distributivity)].
         \leavevmode
         \begin{enumerate}
             \item Let us start with $\vec{f} = \vec{c} \times \vec{d}$:
